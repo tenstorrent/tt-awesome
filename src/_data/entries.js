@@ -81,9 +81,10 @@ module.exports = function () {
     //      prerelease, use the most recent clean-tagged one as effective stable.
     // The trailing alternative catches builds cut from a work branch, like
     // sfpi's "7.67.0-strength-49763" (version + branch word + CI run number)
-    // and "7.92.0-stov" (version + branch word) — GitHub marks these
+    // and "7.92.0-stov" (version + branch word), and with more than one branch
+    // word, "8.3.0-replay-fixes" — GitHub marks these
     // non-prerelease, so only the tag shape identifies them.
-    const PRE_RELEASE_TAG = /[.\-]dev[.\d]|[-.]rc\d+|[-.]alpha|[-.]beta|[-.]qa[\d.]|\d-[a-z]+(?:-\d+)?$/i;
+    const PRE_RELEASE_TAG = /[.\-]dev[.\d]|[-.]rc\d+|[-.]alpha|[-.]beta|[-.]qa[\d.]|\d-[a-z]+(?:-[a-z]+)*(?:-\d+)?$/i;
     // A tag that actually names a version. Repos also cut dated, non-version
     // tags for things that are not builds at all — tt-finetune publishes
     // `demo-2026-08-29`, a screen recording, one day *after* v0.2.1. Those are

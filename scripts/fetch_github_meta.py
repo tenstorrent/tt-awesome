@@ -116,7 +116,7 @@ ASSET_EXTS = re.compile(r'\.(deb|whl|tar\.gz|tgz|zip|rpm|dmg|exe|AppImage)$', re
 # "7.67.0-strength-49763" (version + branch word + CI run number) and
 # "7.92.0-stov" (version + branch word) — GitHub marks these non-prerelease,
 # so only the tag shape identifies them.
-PRE_RELEASE_TAG = re.compile(r"[.\-]dev[.\d]|[-.]rc\d|[-.]alpha|[-.]beta|[-.]qa[\d.]|\d-[a-z]+(?:-\d+)?$", re.IGNORECASE)
+PRE_RELEASE_TAG = re.compile(r"[.\-]dev[.\d]|[-.]rc\d|[-.]alpha|[-.]beta|[-.]qa[\d.]|\d-[a-z]+(?:-[a-z]+)*(?:-\d+)?$", re.IGNORECASE)
 CHANGELOG_NAMES = ("CHANGELOG.md", "CHANGELOG", "CHANGES.md", "CHANGES", "HISTORY.md")
 CHANGELOG_MAX = 3000
 

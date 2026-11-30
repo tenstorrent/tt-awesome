@@ -33,6 +33,9 @@ Module._load = function (request, parent, isMain) {
           // sfpi shape: a build cut from a work branch, tagged version + branch
           // word, with GitHub's prerelease flag left off. Only the tag says
           // it is not a stable release.
+          // Two branch words: sfpi's "8.3.0-replay-fixes".
+          { tagName: "0.3.0-replay-fixes", name: "0.3.0-replay-fixes", publishedAt: "2026-03-03T00:00:00Z",
+            url: "https://github.com/test/preonly/releases/tag/0.3.0-replay-fixes", prerelease: false },
           { tagName: "0.2.0-stov", name: "0.2.0-stov", publishedAt: "2026-03-02T00:00:00Z",
             url: "https://github.com/test/preonly/releases/tag/0.2.0-stov", prerelease: false },
           { tagName: "v0.1.0-alpha", name: "alpha", publishedAt: "2026-03-01T00:00:00Z",

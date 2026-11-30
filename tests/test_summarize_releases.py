@@ -155,6 +155,7 @@ def test_main_skips_prerelease_tags(tmp_path, monkeypatch):
         "v1.0.0-beta2",
         "7.67.0-strength-49763",
         "7.92.0-stov",
+        "8.3.0-replay-fixes",  # sfpi: version + two branch words, empty body
     ]
     releases = [
         {"tagName": t, "name": t, "publishedAt": "2026-06-01T00:00:00Z",
