@@ -668,9 +668,10 @@ def main(argv: list | None = None):
             # QA:    "v1.0.0-qa1"
             # alpha/beta: "v0.17.0-alpha" (tt-buda)
             # branch builds: "7.67.0-strength-49763" (version + branch word +
-            # CI run number) and "7.92.0-stov" (version + branch word) —
+            # CI run number), "7.92.0-stov" (version + branch word) and
+            # "8.3.0-replay-fixes" (version + several branch words) —
             # non-prerelease on GitHub, noise regardless.
-            if re.search(r"[.\-]dev[.\d]|[-.]rc\d|[-.]alpha|[-.]beta|[-.]qa[\d.]|\d-[a-z]+(?:-\d+)?$", tag, re.IGNORECASE):
+            if re.search(r"[.\-]dev[.\d]|[-.]rc\d|[-.]alpha|[-.]beta|[-.]qa[\d.]|\d-[a-z]+(?:-[a-z]+)*(?:-\d+)?$", tag, re.IGNORECASE):
                 print(f"  SKIP {repo}@{tag}: pre-release build")
                 continue
 
