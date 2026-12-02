@@ -737,6 +737,10 @@ The architecture can be mapping to any number of Tensix cores. The build is conf
   by Rahmy Salman — Artifact for the paper "Leveraging Network-on-Chip Architecture for Block-Sparse Linear Algebra on Tenstorrent": block-sparse SpMM and SDDMM kernels for the Wormhole n150 in several data-movement variants, plus scripts that reproduce every n150 figure and table. Builds as a submodule inside a tt-metal checkout.
   [📦 repo](https://github.com/salmanra/Tenstorrent-WH-BlockSpMM)
 
+- **The Case for IEEE 1687 (IJTAG): Debug and Trace on Tenstorrent Ascalon** ![affiliated](https://img.shields.io/badge/affiliated-EC96B8?style=flat-square)
+  by Hugh O'Keeffe (Ashling), Sajosh Janarthanam (Tenstorrent) — Ashling whitepaper on using IEEE 1687 (IJTAG) to reach on-chip debug and trace instruments through a JTAG port. The worked example is Tenstorrent's Ascalon RISC-V CPU cluster on an emulation platform ahead of the Atlantis SoC, debugged with Ashling's RiscFree and Opella-XD. Shows trace readout over IJTAG when the core has crashed.
+  [📄 Whitepaper (PDF)](https://ashling.com/wp-content/uploads/2026/08/20260827_IJTAG_Whitepaper_dw_digital-final.pdf) · [📝 Ashling blog post](https://ashling.com/blog/august-31-2026-the-case-for-ieee-1687-commonly-known-as-ijtag/)
+
 - **[tt-fluid](https://github.com/moritztng/tt-fluid)** ![affiliated](https://img.shields.io/badge/affiliated-EC96B8?style=flat-square)
   by Moritz Thüning — OpenFOAM's steady incompressible solver (simpleFoam with k-omega SST) running entirely on Blackhole and Wormhole chips. Reads an ordinary OpenFOAM case, keeps every SIMPLE iteration resident on the Tensix grid with halo exchange between cores, and writes OpenFOAM time directories back. On the HPC motorbike benchmark a QuietBox 2 comes in at 2.34x lower cost per case than an 8x H100 server, with drag within the reference uncertainty.
   [📦 repo](https://github.com/moritztng/tt-fluid) · [🌐 Docs](https://github.com/moritztng/tt-fluid/tree/main/docs)
