@@ -15,7 +15,7 @@ VALID_CATEGORY_SLUGS = {
     "hw-system", "cloud-infra", "riscv-arch", "research", "games-demos", "media", "guides", "blogs",
 }
 VALID_LINK_TYPES = {"repo", "article", "talk", "video", "website", "demo", "lesson", "paper"}
-VALID_HARDWARE = {"grayskull", "wormhole", "blackhole", "quietbox", "galaxy", "ttsim"}
+VALID_HARDWARE = {"grayskull", "wormhole", "blackhole", "quietbox", "galaxy", "ttsim", "ascalon", "atlantis", "risc-v"}
 VALID_PACKAGE_TYPES = {"pypi", "apt", "cargo", "conda", "tt-model"}
 # A tt-model package's name is the bundle's Hugging Face repo id, which is what
 # `tt serve` takes: exactly one `namespace/name`, no URL, no revision suffix.

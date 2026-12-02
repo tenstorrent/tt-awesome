@@ -88,6 +88,11 @@ def test_valid_hardware():
     assert validate_entry(p(), e) == []
 
 
+def test_valid_riscv_hardware():
+    e = valid({"hardware": ["ascalon", "atlantis", "risc-v"]})
+    assert validate_entry(p(), e) == []
+
+
 def test_featured_must_be_bool():
     errors = validate_entry(p(), valid({"featured": "yes"}))
     assert any("featured" in e for e in errors)
