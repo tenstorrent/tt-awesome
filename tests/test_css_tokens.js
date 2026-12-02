@@ -20,6 +20,10 @@ const useRe = /var\(--([a-z0-9-]+)\s*\)/g;
 
 const rootCss = fs.readFileSync(path.join(ASSETS, "style.css"), "utf8");
 for (const m of rootCss.matchAll(defRe)) defined.add(m[1]);
+// vesper-tokens.css is inlined next to style.css on every page (head-assets.njk),
+// so the --vesper-* tokens it defines count as defined for every stylesheet.
+const vesperCss = fs.readFileSync(path.join(ASSETS, "vesper-tokens.css"), "utf8");
+for (const m of vesperCss.matchAll(defRe)) defined.add(m[1]);
 
 let checked = 0;
 for (const file of fs.readdirSync(ASSETS).filter((f) => f.endsWith(".css"))) {

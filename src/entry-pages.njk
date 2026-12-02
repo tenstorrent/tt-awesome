@@ -11,7 +11,7 @@ eleventyExcludeFromCollections: true
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <title>{{ entry.name }} — tt-awesome</title>
   <meta name="description" content="{{ entry.description | truncate(300) }}">
   <link rel="canonical" href="{{ site.baseUrl }}entry/{{ entry.id }}/">
@@ -24,6 +24,7 @@ eleventyExcludeFromCollections: true
   <meta property="og:url" content="{{ site.baseUrl }}entry/{{ entry.id }}/">
   <meta property="og:image" content="{{ site.baseUrl }}assets/og-card.svg">
 
+  {%- include "head-assets.njk" %}
   <style>{% inlineFile "src/assets/style.css" %}</style>
   {%- include "analytics.njk" %}
 </head>

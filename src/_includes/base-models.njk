@@ -12,10 +12,7 @@
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription | truncate(300) }}">
   <meta property="og:image" content="{{ site.baseUrl }}assets/og-card.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400..700&display=swap">
-  <style>{% inlineFile "src/assets/vesper-tokens.css" %}</style>
+  {%- include "head-assets.njk" %}
   <style>{% inlineFile "src/assets/style.css" %}</style>
   <style>{% inlineFile "src/assets/models.css" %}</style>
   {%- include "analytics.njk" %}
