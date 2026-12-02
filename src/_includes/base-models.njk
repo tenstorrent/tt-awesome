@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription | truncate(300) }}">
   <link rel="canonical" href="{{ site.baseUrl }}{{ canonicalPath }}">
@@ -12,6 +12,10 @@
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription | truncate(300) }}">
   <meta property="og:image" content="{{ site.baseUrl }}assets/og-card.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400..700&display=swap">
+  <style>{% inlineFile "src/assets/vesper-tokens.css" %}</style>
   <style>{% inlineFile "src/assets/style.css" %}</style>
   <style>{% inlineFile "src/assets/models.css" %}</style>
   {%- include "analytics.njk" %}
@@ -19,7 +23,7 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="logo" href="{{ '/' | url }}">⚡ tt-awesome</a>
+    <a class="logo" href="{{ '/' | url }}">{% include "logo-mark.njk" %}<span class="logo-text">tt-awesome</span></a>
     <span class="mobile-title models-topbar-title">Models</span>
     <button type="button" class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
     <a class="topbar-github" href="https://github.com/tenstorrent/tt-awesome" target="_blank" rel="noopener noreferrer" aria-label="tt-awesome on GitHub">

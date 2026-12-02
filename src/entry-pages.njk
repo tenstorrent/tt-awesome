@@ -29,7 +29,7 @@ eleventyExcludeFromCollections: true
 </head>
 <body class="entry-page">
   <header class="topbar entry-page-topbar">
-    <a class="logo entry-page-logo" href="{{ '/' | url }}">⚡ tt-awesome</a>
+    <a class="logo entry-page-logo" href="{{ '/' | url }}">{% include "logo-mark.njk" %}<span class="logo-text">tt-awesome</span></a>
     <a class="entry-open-app" href="{{ '/' | url }}?entry={{ entry.id }}">Open in tt-awesome →</a>
   </header>
   <main class="entry-page-main">
