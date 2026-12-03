@@ -6692,7 +6692,7 @@
      "schema": "5.1",
      "task": null,
      "toolParser": "qwen3_coder",
-     "updated": "2026-11-30"
+     "updated": "2026-12-02"
     },
     {
      "arch": "blackhole",
@@ -6800,7 +6800,7 @@
    ],
    "modelType": "LLM",
    "name": "Qwen3.8-27B",
-   "newest": "2026-11-30",
+   "newest": "2026-12-02",
    "params": "27B",
    "perf": {
     "chips": null,
@@ -8257,6 +8257,76 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "all-MiniLM-L6-v2 maps sentences and short paragraphs to 384-dimensional vectors for semantic search, clustering and similarity: a 6-layer BERT encoder over the model's uncased WordPiece tokens.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "all-MiniLM-L6-v2 maps sentences and short paragraphs to 384-dimensional vectors for semantic search, clustering and similarity: a 6-layer BERT encoder (hidden size 384, 12 heads, 22.7M parameters) over the model's uncased WordPiece tokens, ",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/all-MiniLM-L6-v2",
+     "schema": "5.1",
+     "task": "sentence-similarity",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "all",
+   "hardware": [
+    "p150"
+   ],
+   "id": "all-minilm-l6-v2",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Sentence similarity",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "all-MiniLM-L6-v2",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/all-MiniLM-L6-v2",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "all-MiniLM-L6-v2 maps sentences and short paragraphs to 384-dimensional vectors for semantic search, clustering and similarity: a 6-layer BERT encoder over the model's uncased WordPiece tokens.",
+   "toolParser": null,
+   "upstream": "sentence-transformers/all-MiniLM-L6-v2",
+   "weights": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -8895,6 +8965,146 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "DeepSeek-OCR reads documents and images: it converts a page to Markdown with the layout regions marked by boxes, reads text with or without boxes, parses figures, describes images and finds a referred object or text in the image (\"locate\").",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "DeepSeek-OCR reads documents and images: it converts a page to Markdown with the layout regions marked by boxes, reads text with or without boxes, parses figures, describes images and finds a referred object or text in the image (\"locate\").",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/DeepSeek-OCR",
+     "schema": "5.1",
+     "task": "image-text-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "DeepSeek",
+   "hardware": [
+    "p150"
+   ],
+   "id": "deepseek-ocr",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "DeepSeek-OCR",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": "OCR",
+   "purposeFrom": "the tags on the original model's Hugging Face card",
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/DeepSeek-OCR",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "DeepSeek-OCR reads documents and images: it converts a page to Markdown with the layout regions marked by boxes, reads text with or without boxes, parses figures, describes images and finds a referred object or text in the image (\"locate\").",
+   "toolParser": null,
+   "upstream": "deepseek-ai/DeepSeek-OCR",
+   "weights": "deepseek-ai/DeepSeek-OCR"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "DeepSeek-OCR-2 reads documents: it converts a page to Markdown with the layout regions marked by boxes, or reads its text without boxes (\"free OCR\"), the two uses its model card documents.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "DeepSeek-OCR-2 reads documents: it converts a page to Markdown with the layout regions marked by boxes, or reads its text without boxes (\"free OCR\"), the two uses its model card documents. Its vision encoder, DeepEncoder V2, is SAM-ViT-B (w",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/DeepSeek-OCR-2",
+     "schema": "5.1",
+     "task": "image-text-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "DeepSeek",
+   "hardware": [
+    "p150"
+   ],
+   "id": "deepseek-ocr-2",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "DeepSeek-OCR-2",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": "OCR",
+   "purposeFrom": "the tags on the original model's Hugging Face card",
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/DeepSeek-OCR-2",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "DeepSeek-OCR-2 reads documents: it converts a page to Markdown with the layout regions marked by boxes, or reads its text without boxes (\"free OCR\"), the two uses its model card documents.",
+   "toolParser": null,
+   "upstream": "deepseek-ai/DeepSeek-OCR-2",
+   "weights": "deepseek-ai/DeepSeek-OCR-2"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "",
      "bundleKind": "tt-dit-server",
      "context": "9K",
@@ -9398,6 +9608,37 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "EmbeddingGemma 2 maps text, images, video, audio and interleaved mixtures of them into one 768-dimensional embedding space for retrieval, classification, clustering and similarity; vectors can be truncated to 512.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "EmbeddingGemma 2 maps text (100+ languages and code), images, video, audio and interleaved mixtures of them into one 768-dimensional embedding space for retrieval, classification, clustering and similarity; vectors can be truncated to 512, ",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/embeddinggemma-2",
+     "schema": "5.1",
+     "task": "feature-extraction",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    },
+    {
+     "arch": "blackhole",
      "blurb": "EmbeddingGemma 2, a multimodal embedding model.",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -9447,19 +9688,19 @@
    "modalities": null,
    "modelType": null,
    "name": "embeddinggemma-2",
-   "newest": "2026-10-21",
+   "newest": "2026-12-02",
    "params": null,
    "perf": null,
-   "purpose": "multimodal embedding",
-   "purposeFrom": "the bundle card's description",
+   "purpose": "embedding",
+   "purposeFrom": "the model's name",
    "reasoningParser": null,
    "rows": [],
-   "serve": "tt-hous/embeddinggemma-2",
+   "serve": "changh95/embeddinggemma-2",
    "singleCard": true,
    "source": "tt-model bundle",
    "status": null,
    "studio": null,
-   "summary": "EmbeddingGemma 2, a multimodal embedding model.",
+   "summary": "EmbeddingGemma 2 maps text, images, video, audio and interleaved mixtures of them into one 768-dimensional embedding space for retrieval, classification, clustering and similarity; vectors can be truncated to 512.",
    "toolParser": null,
    "upstream": "google/embeddinggemma-2",
    "weights": "google/embeddinggemma-2"
@@ -10024,6 +10265,76 @@
    "toolParser": "glm45",
    "upstream": "zai-org/GLM-4.5-Air",
    "weights": "zai-org/GLM-4.5-Air"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "GLM-OCR (0.9B parameters) reads documents: it returns the text of an image, tables as HTML, formulas as LaTeX, and fills a JSON schema with the information it finds (\"information extraction\").",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "GLM-OCR (0.9B parameters) reads documents: it returns the text of an image, tables as HTML, formulas as LaTeX, and fills a JSON schema with the information it finds (\"information extraction\"). It is a CogViT vision encoder (0.4B parameters,",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/GLM-OCR",
+     "schema": "5.1",
+     "task": "image-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "GLM",
+   "hardware": [
+    "p150"
+   ],
+   "id": "glm-ocr",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Image to text",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "GLM-OCR",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": "OCR",
+   "purposeFrom": "the model's name",
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/GLM-OCR",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "GLM-OCR (0.9B parameters) reads documents: it returns the text of an image, tables as HTML, formulas as LaTeX, and fills a JSON schema with the information it finds (\"information extraction\").",
+   "toolParser": null,
+   "upstream": "zai-org/GLM-OCR",
+   "weights": "zai-org/GLM-OCR"
   },
   {
    "bundles": [
@@ -10864,7 +11175,7 @@
      "schema": "5.1",
      "task": null,
      "toolParser": "inkling",
-     "updated": "2026-11-28"
+     "updated": "2026-11-30"
     }
    ],
    "clients": [
@@ -10933,7 +11244,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Inkling-2-Mini",
-   "newest": "2026-11-28",
+   "newest": "2026-11-30",
    "params": null,
    "perf": {
     "board": "p300x2",
@@ -10996,7 +11307,7 @@
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "inkling2",
-     "updated": "2026-11-24"
+     "updated": "2026-12-02"
     }
    ],
    "clients": [
@@ -11061,7 +11372,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150",
-   "newest": "2026-11-24",
+   "newest": "2026-12-02",
    "params": null,
    "perf": {
     "board": "p150",
@@ -11318,6 +11629,76 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "Kokoro-82M turns text into 24 kHz speech with 54 voices in 9 languages (American and British English, Spanish, French, Hindi, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese).",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Kokoro-82M turns text into 24 kHz speech with 54 voices in 9 languages (American and British English, Spanish, French, Hindi, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese). The text is converted to phonemes on the host (misaki,",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/Kokoro-82M",
+     "schema": "5.1",
+     "task": "text-to-speech",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "Kokoro",
+   "hardware": [
+    "p150"
+   ],
+   "id": "kokoro-82m",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Text-to-speech",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Kokoro-82M",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/Kokoro-82M",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Kokoro-82M turns text into 24 kHz speech with 54 voices in 9 languages (American and British English, Spanish, French, Hindi, Italian, Brazilian Portuguese, Japanese, Mandarin Chinese).",
+   "toolParser": null,
+   "upstream": "hexgrad/Kokoro-82M",
+   "weights": "hexgrad/Kokoro-82M"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "",
      "bundleKind": "vllm-plugin",
      "context": "8K",
@@ -11530,6 +11911,37 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "laya is a non-autoregressive \"System 1\" decision model: given a state and typed questions, it returns typed answers with temperature-calibrated probabilities in one forward pass, never generating text.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": true,
+     "descriptionHead": "laya is a non-autoregressive \"System 1\" decision model: given a state (a text, an email, a ticket, a JSON object or a conversation) and typed questions (choice among labelled options, an ordinal score, or a yes / no \"noul\"), it returns type",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/laya",
+     "schema": "5.1",
+     "task": "text-classification",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    },
+    {
+     "arch": "blackhole",
      "blurb": "Laya is a 421M-parameter non-LLM calibrated decision model: a ModernBERT-large encoder with a 2-layer decision head that has an option-marker scorer and an act head, trained with reinforcement learning against proper scoring rules.",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -11586,19 +11998,19 @@
    "modalities": null,
    "modelType": null,
    "name": "laya",
-   "newest": "2026-10-29",
+   "newest": "2026-12-02",
    "params": null,
    "perf": null,
    "purpose": null,
    "purposeFrom": null,
    "reasoningParser": null,
    "rows": [],
-   "serve": "tt-hous/laya",
+   "serve": "changh95/laya",
    "singleCard": true,
    "source": "tt-model bundle",
    "status": null,
    "studio": null,
-   "summary": "Laya is a 421M-parameter non-LLM calibrated decision model: a ModernBERT-large encoder with a 2-layer decision head that has an option-marker scorer and an act head, trained with reinforcement learning against proper scoring rules.",
+   "summary": "laya is a non-autoregressive \"System 1\" decision model: given a state and typed questions, it returns typed answers with temperature-calibrated probabilities in one forward pass, never generating text.",
    "toolParser": null,
    "upstream": "convaiinnovations/laya",
    "weights": "convaiinnovations/laya"
@@ -14761,6 +15173,76 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "PaddleOCR-VL-0.9B is the element recognizer of PaddlePaddle's document parser: a NaViT-style vision encoder that reads an image at its own resolution, a projector that merges 2 x 2 patches into one token.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "PaddleOCR-VL-0.9B is the element recognizer of PaddlePaddle's document parser: a NaViT-style vision encoder (27 layers, width 1152, 2-D rotary positions) that reads an image at its own resolution (up to about one megapixel for 1.5 / 1.6, 2.",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/PaddleOCR-VL",
+     "schema": "5.1",
+     "task": "image-text-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "PaddleOCR",
+   "hardware": [
+    "p150"
+   ],
+   "id": "paddleocr-vl-1-6",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "PaddleOCR-VL-1.6",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": "OCR",
+   "purposeFrom": "the tags on the original model's Hugging Face card",
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/PaddleOCR-VL",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "PaddleOCR-VL-0.9B is the element recognizer of PaddlePaddle's document parser: a NaViT-style vision encoder that reads an image at its own resolution, a projector that merges 2 x 2 patches into one token.",
+   "toolParser": null,
+   "upstream": "PaddlePaddle/PaddleOCR-VL-1.6",
+   "weights": "PaddlePaddle/PaddleOCR-VL-1.6"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -15200,6 +15682,76 @@
    "toolParser": null,
    "upstream": "Comfy-Org/Qwen-Image-Edit_ComfyUI",
    "weights": "Comfy-Org/Qwen-Image-Edit_ComfyUI"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "Qwen3-ASR transcribes speech in 30 languages and 22 Chinese dialects, identifies the language and accepts a free text context (names, hotwords, the topic) that biases the transcript.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Qwen3-ASR transcribes speech in 30 languages and 22 Chinese dialects, identifies the language and accepts a free text context (names, hotwords, the topic) that biases the transcript. Two checkpoints are served from one image as serve profil",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/Qwen3-ASR",
+     "schema": "5.1",
+     "task": "automatic-speech-recognition",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "Qwen",
+   "hardware": [
+    "p150"
+   ],
+   "id": "qwen3-asr-1-7b-hf",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Speech-to-text",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Qwen3-ASR-1.7B-hf",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/Qwen3-ASR",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Qwen3-ASR transcribes speech in 30 languages and 22 Chinese dialects, identifies the language and accepts a free text context (names, hotwords, the topic) that biases the transcript.",
+   "toolParser": null,
+   "upstream": "Qwen/Qwen3-ASR-1.7B-hf",
+   "weights": "Qwen/Qwen3-ASR-1.7B-hf"
   },
   {
    "bundles": [
@@ -15807,6 +16359,76 @@
    "toolParser": null,
    "upstream": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
    "weights": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "Qwen3-TTS turns text into 24 kHz speech in ten languages (Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian).",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Qwen3-TTS turns text into 24 kHz speech in ten languages (Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian). Five checkpoints are served from one image, as serve profiles: `1.7b-customvoice` (default",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/Qwen3-TTS",
+     "schema": "5.1",
+     "task": "text-to-speech",
+     "toolParser": null,
+     "updated": "2026-12-01"
+    }
+   ],
+   "clients": [],
+   "family": "Qwen",
+   "hardware": [
+    "p150"
+   ],
+   "id": "qwen3-tts-tokenizer-12hz",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Text-to-speech",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Qwen3-TTS-Tokenizer-12Hz",
+   "newest": "2026-12-01",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/Qwen3-TTS",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Qwen3-TTS turns text into 24 kHz speech in ten languages (Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian).",
+   "toolParser": null,
+   "upstream": "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+   "weights": "Qwen/Qwen3-TTS-Tokenizer-12Hz"
   },
   {
    "bundles": [
@@ -16588,7 +17210,7 @@
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "qwen3_coder",
-     "updated": "2026-11-24"
+     "updated": "2026-12-02"
     },
     {
      "arch": "blackhole",
@@ -16625,7 +17247,7 @@
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "qwen3_coder",
-     "updated": "2026-11-24"
+     "updated": "2026-12-02"
     },
     {
      "arch": "blackhole",
@@ -16718,7 +17340,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150",
-   "newest": "2026-11-24",
+   "newest": "2026-12-02",
    "params": null,
    "perf": {
     "board": "p150",
@@ -16781,7 +17403,7 @@
      "schema": "5.1",
      "task": "image-text-to-text",
      "toolParser": "qwen3_coder",
-     "updated": "2026-11-24"
+     "updated": "2026-12-02"
     }
    ],
    "clients": [
@@ -16846,7 +17468,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150",
-   "newest": "2026-11-24",
+   "newest": "2026-12-02",
    "params": null,
    "perf": {
     "board": "p150",
@@ -17342,6 +17964,76 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "Raon-Speech-9B is a 9-billion-parameter speech-language model in English and Korean.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Raon-Speech-9B is a 9-billion-parameter speech-language model in English and Korean. One model serves every task: speech recognition (STT), answering a spoken question in text (SpeechChat), answering a written question about an optional aud",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "cc-by-nc-4.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/Raon-Speech-9B",
+     "schema": "5.1",
+     "task": "any-to-any",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "Raon",
+   "hardware": [
+    "p150"
+   ],
+   "id": "raon-speech-9b",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Any to any",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "cc-by-nc-4.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Raon-Speech-9B",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/Raon-Speech-9B",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Raon-Speech-9B is a 9-billion-parameter speech-language model in English and Korean.",
+   "toolParser": null,
+   "upstream": "KRAFTON/Raon-Speech-9B",
+   "weights": "KRAFTON/Raon-Speech-9B"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "RDT2-FM, a vision-language-action model for two-arm manipulation.",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -17649,7 +18341,7 @@
      "schema": "5.1",
      "task": "text-to-speech",
      "toolParser": null,
-     "updated": "2026-10-19"
+     "updated": "2026-12-01"
     },
     {
      "arch": "blackhole",
@@ -17719,19 +18411,19 @@
    "modalities": null,
    "modelType": null,
    "name": "s2-pro",
-   "newest": "2026-10-19",
+   "newest": "2026-12-01",
    "params": null,
    "perf": null,
-   "purpose": "4.5B dual-autoregressive text-to-speech",
-   "purposeFrom": "the bundle card's description",
+   "purpose": null,
+   "purposeFrom": null,
    "reasoningParser": null,
    "rows": [],
-   "serve": "jashansinghTT/s2-pro-blackhole",
+   "serve": "jashansinghTT/cohost-speech-blackhole",
    "singleCard": true,
    "source": "tt-model bundle",
    "status": null,
    "studio": null,
-   "summary": "Fish Audio S2 Pro, a 4.5B dual-autoregressive text-to-speech model on Tenstorrent Blackhole, with a fish-speech-compatible /v1/tts API and an OpenAI-compatible /v1/audio/speech endpoint.",
+   "summary": "Speech to text (Whisper large-v3), text to speech (Fish Audio S2 Pro) and text to music (MiniMax Music 3) served at the same time from one process on one Blackhole chip, each model on its own HTTP endpoint.",
    "toolParser": null,
    "upstream": "fishaudio/s2-pro",
    "weights": "fishaudio/s2-pro"
@@ -18511,6 +19203,76 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "Unlimited-OCR-2 parses whole documents: it reads one or more page images in one request and writes every page in order, each page as layout blocks with a label, a box and the content.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Unlimited-OCR-2 parses whole documents: it reads one or more page images in one request and writes every page in order, each page as layout blocks with a label (title, text, table, equation, image, ...), a box and the content (Markdown, HTM",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/Unlimited-OCR-2",
+     "schema": "5.1",
+     "task": "image-text-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "Unlimited",
+   "hardware": [
+    "p150"
+   ],
+   "id": "unlimited-ocr-2",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Unlimited-OCR-2",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": "OCR",
+   "purposeFrom": "the tags on the original model's Hugging Face card",
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/Unlimited-OCR-2",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Unlimited-OCR-2 parses whole documents: it reads one or more page images in one request and writes every page in order, each page as layout blocks with a label, a box and the content.",
+   "toolParser": null,
+   "upstream": "baidu/Unlimited-OCR-2",
+   "weights": "baidu/Unlimited-OCR-2"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "VGGT-1B, a feed-forward transformer for multi-view 3D reconstruction with about 1.2B parameters: a DINOv2 ViT-L patch embedding, 24 alternating pairs of frame and global attention blocks, a camera head and two DPT heads.",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -18943,7 +19705,7 @@
   }
  ],
  "spec": {
-  "commit": "85bc0c803",
+  "commit": "aa46218e2",
   "release": "0.26.1"
  },
  "unclassified": [],
