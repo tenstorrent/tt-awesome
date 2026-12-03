@@ -77,6 +77,10 @@ Experimental & Dev-Catalog Model Loading (--dev) unlocks 16 additional experimen
   by [@aweditya](https://github.com/aweditya) — Direct TT-Metal bringup of modern open-weight LLMs on Blackhole P150 — hand-written compute graphs with no PJRT and no JAX. Covers Qwen3.6-27B, Qwen3.6-35B-A3B MoE, Gemma 4 12B, and Nemotron-3 Nano 30B-A3B, plus a zoo of single-chip Llama / Qwen2.5 / SmolLM ports, backed by custom fused `owned_*` kernels, a continuous-batching engine, an OpenAI-compatible HTTP server, and a wiki documenting each design decision.
   [📦 repo](https://github.com/aweditya/tt-model-bringup) · [📖 HANDOFF.md — current perf and production paths](https://github.com/aweditya/tt-model-bringup/blob/main/HANDOFF.md)
 
+- **[tt-moeoffload](https://github.com/simbilod/tt-moeoffload)** ![community](https://img.shields.io/badge/community-27AE60?style=flat-square)
+  by [@simbilod](https://github.com/simbilod) — An inference engine that uses 1x p150a + host CPU and RAM to run large MoE models, in the spirit of [Strata](https://github.com/Niko1221/Strata/tree/main)-lineage projects. Currently supports limited quantizations of Qwen3.8-Flash-Next and GLM-5.3-Flash.
+  [📦 repo](https://github.com/simbilod/tt-moeoffload)
+
 - **[tt-rl](https://github.com/scaleresearch/tt-rl)** ![community](https://img.shields.io/badge/community-27AE60?style=flat-square)
   by [@antonibertel](https://github.com/antonibertel) — Reinforcement learning trained natively on TT-NN: the networks, gradients, Adam step and device trace all run on the chip, while environments and replay buffers stay on the host. Ships DQN, PPO and SAC with Atari and MuJoCo configs, measured Blackhole results (Pong 17.8, Breakout 144.8, Hopper 3604), data-parallel training with one replica per chip, and export of trained policies to numpy or ONNX so they run on any CPU. Developed on a TT-QuietBox with four Blackhole chips; trained weights are published on Hugging Face.
   [📦 repo](https://github.com/scaleresearch/tt-rl) · [🌐 Trained policies on Hugging Face (ONNX + numpy)](https://huggingface.co/scaleresearch)
