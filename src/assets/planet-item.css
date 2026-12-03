@@ -14,7 +14,7 @@
 }
 .planet-item:hover {
   border-color: var(--teal);
-  box-shadow: 0 0 0 1px rgba(79,209,197,0.2), 0 4px 16px rgba(0,0,0,0.25);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--teal) 20%, transparent), 0 4px 16px rgba(0,0,0,0.25);
   transform: translateY(-1px);
 }
 
@@ -30,7 +30,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.3px;
   padding: 2px 8px;
@@ -38,26 +38,25 @@
   text-transform: uppercase;
 }
 .planet-type-badge--paper   { background: rgba(244,196,113,0.15); color: var(--gold); }
-.planet-type-badge--article { background: rgba(79,209,197,0.12); color: var(--teal); }
+.planet-type-badge--article { background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); }
 .planet-type-badge--lesson  { background: rgba(39,174,96,0.15); color: var(--green); }
 .planet-type-badge--video   { background: rgba(236,150,184,0.15); color: var(--pink); }
-.planet-type-badge--talk    { background: rgba(167,139,250,0.15); color: var(--purple, #A78BFA); }
+.planet-type-badge--talk    { background: color-mix(in srgb, var(--purple) 15%, transparent); color: var(--purple); }
 .planet-type-badge--demo    { background: rgba(129,230,217,0.12); color: var(--teal-lt); }
 .planet-type-badge--release { background: rgba(96,125,139,0.2); color: var(--muted); }
 
 .planet-affil-badge {
-  font-size: 9px;
+  font-size: 11px;
   padding: 1px 6px;
   border-radius: 8px;
-  color: #fff;
 }
-.planet-affil-badge--official   { background: var(--muted); }
-.planet-affil-badge--affiliated { background: var(--pink); }
-.planet-affil-badge--community  { background: var(--green); }
+.planet-affil-badge--official   { background: var(--muted-fill); color: var(--text2); }
+.planet-affil-badge--affiliated { background: var(--pink-fill);  color: var(--pink); }
+.planet-affil-badge--community  { background: var(--green-fill); color: var(--green); }
 
 .planet-item-date {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -84,7 +83,7 @@
   margin: 8px 0 2px;
 }
 .planet-item-extra {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -127,14 +126,14 @@
 
 /* Source label */
 .planet-item-source {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 8px;
 }
 
 /* Description */
 .planet-item-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text2);
   line-height: 1.6;
   display: -webkit-box;
@@ -165,7 +164,7 @@
   border-collapse: collapse;
   width: 100%;
   margin: 6px 0 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .planet-item-rich th,
 .planet-item-rich td {
@@ -177,7 +176,7 @@
 .planet-item-rich th {
   color: var(--muted);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -196,18 +195,18 @@
   flex-wrap: wrap;
 }
 .planet-item-project {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--teal-lt);
   text-decoration: none;
   transition: color 0.1s;
 }
 .planet-item-project:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
 .planet-item-project-plain {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .planet-item-read {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--teal);
   text-decoration: none;
   font-weight: 600;
@@ -218,7 +217,7 @@
 
 /* Slightly smaller titles on narrow screens (mirrors the planet page). */
 @media (max-width: 900px) {
-  .planet-item-title { font-size: 14px; }
+  .planet-item-title { font-size: 15px; }
 }
 
 /* ── Grouped release card ─────────────────────────────────────────────────
@@ -231,15 +230,15 @@
 /* Count pill in the meta row — same idiom as the type/affiliation badges,
    deliberately quieter so it reads as metadata, not a second category. */
 .planet-release-count {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.3px;
   padding: 1px 7px;
   border-radius: 8px;
   text-transform: uppercase;
   color: var(--teal-lt);
-  background: rgba(79, 209, 197, 0.1);
-  border: 1px solid rgba(79, 209, 197, 0.22);
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
 }
 
 /* The stack itself: a left rail ties the versions together as one run. */
@@ -247,7 +246,7 @@
   list-style: none;
   margin: 4px 0 12px;
   padding: 0 0 0 14px;
-  border-left: 2px solid rgba(79, 209, 197, 0.25);
+  border-left: 2px solid color-mix(in srgb, var(--teal) 25%, transparent);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -271,7 +270,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--bg2);
-  border: 1px solid rgba(79, 209, 197, 0.5);
+  border: 1px solid color-mix(in srgb, var(--teal) 50%, transparent);
 }
 /* The newest release leads the stack — mark its node as the live one. */
 .planet-release:first-child::before {
@@ -289,11 +288,11 @@
 }
 .planet-release-tag { overflow-wrap: anywhere; }
 .planet-release-tag {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--teal-lt);
   text-decoration: none;
-  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--vesper-font-mono);
   transition: color 0.1s;
 }
 .planet-release-tag:hover {
@@ -302,14 +301,14 @@
   text-underline-offset: 2px;
 }
 .planet-release-date {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
 }
 
 /* Each version's summary. Clamped so a run of eight stays scannable… */
 .planet-release-desc {
-  font-size: 12.5px;
+  font-size: 14.5px;
   color: var(--text2);
   line-height: 1.55;
   margin: 0;
@@ -325,7 +324,7 @@
 .planet-release:first-child .planet-release-desc {
   -webkit-line-clamp: unset;
   overflow: visible;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text2);
 }
 
@@ -333,5 +332,5 @@
 @media (max-width: 900px) {
   .planet-release-stack { padding-left: 11px; gap: 10px; }
   .planet-release::before { left: -16px; }
-  .planet-release-desc { font-size: 12px; }
+  .planet-release-desc { font-size: 14px; }
 }

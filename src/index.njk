@@ -4,7 +4,7 @@ layout: base.njk
 <div class="app">
   <header class="topbar">
     <button type="button" class="mobile-back" id="mobile-back" aria-label="Go back" onclick="mobilePaneBack()">←</button>
-    <button type="button" class="logo" id="topbar-logo" onclick="showHome()">⚡ tt-awesome</button>
+    <button type="button" class="logo" id="topbar-logo" onclick="showHome()">{% include "logo-mark.njk" %}<span class="logo-text">tt-awesome</span></button>
     <span class="mobile-title" id="mobile-title"></span>
     <input class="search" id="search" type="text" placeholder="Search {{ entries | length }} entries…" autocomplete="off">
     <button type="button" class="search-toggle" id="search-toggle" aria-label="Search" onclick="toggleSearch()">🔍</button>

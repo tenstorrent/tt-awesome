@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <title>Planet Tenstorrent — tt-awesome</title>
   <meta name="description" content="Papers, articles, lessons, talks, videos, and releases from the Tenstorrent ecosystem — curated by the community.">
 
@@ -19,6 +19,7 @@
   <meta name="twitter:site" content="@tenstorrent">
 
   <!-- Inline CSS: global variables + scrollbar styles, then planet layout -->
+  {%- include "head-assets.njk" %}
   <style>{% inlineFile "src/assets/style.css" %}</style>
   <style>{% inlineFile "src/assets/planet-item.css" %}</style>
   <style>{% inlineFile "src/assets/planet.css" %}</style>

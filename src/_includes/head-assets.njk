@@ -1,0 +1,9 @@
+{#- Head tags every page shares: favicon (official Tenstorrent mark, from
+    tenstorrent.github.io/shared/images), Vesper fonts, and the inlined Vesper tokens.
+    style.css maps its palette onto the tokens, so a page that inlines style.css
+    must include this first or its colors and fonts are undefined. -#}
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400..700&display=swap">
+  <style>{% inlineFile "src/assets/vesper-tokens.css" %}</style>
