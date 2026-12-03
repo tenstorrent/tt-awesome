@@ -69,7 +69,7 @@ For each optional field, ask only once — if the user says "skip", "none", or l
 
 6. **Hardware tested** (optional)
    - Ask: "Which Tenstorrent hardware has this been tested on? (skip if unsure)"
-   - Options: `grayskull`, `wormhole`, `blackhole`, `quietbox`, `galaxy`, `ttsim`
+   - Options: `grayskull`, `wormhole`, `blackhole`, `quietbox`, `galaxy`, `ttsim`, `ascalon`, `atlantis`, `risc-v`
 
 7. **Tags** (optional)
    - Ask: "Any tags? (comma-separated, lowercase, e.g. `inference, llm, transformer` — or skip)"

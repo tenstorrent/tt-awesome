@@ -42,7 +42,7 @@ Every entry must be valid against this schema:
 | `links[].type` | enum | yes | `repo` · `article` · `talk` · `video` · `website` · `demo` · `lesson` · `paper` |
 | `links[].url` | string | yes | HTTPS URL |
 | `links[].label` | string | no | Human label; defaults to type |
-| `hardware` | string[] | no | `grayskull` · `wormhole` · `blackhole` · `quietbox` · `galaxy` · `ttsim` |
+| `hardware` | string[] | no | `grayskull` · `wormhole` · `blackhole` · `quietbox` · `galaxy` · `ttsim` · `ascalon` · `atlantis` · `risc-v` |
 | `featured` | boolean | no | Elevates entry within its affiliation tier; use sparingly |
 | `hidden` | boolean | no | Set `true` to suppress from README and website while keeping the entry in the database |
 | `author` | string | no | GitHub username or "Firstname Lastname" |

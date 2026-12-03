@@ -20,7 +20,7 @@ CATEGORIES = [
     "blogs",
 ]
 LINK_TYPES = ["repo", "article", "talk", "video", "website", "demo", "lesson", "paper"]
-HARDWARE = ["grayskull", "wormhole", "blackhole", "quietbox", "galaxy", "ttsim"]
+HARDWARE = ["grayskull", "wormhole", "blackhole", "quietbox", "galaxy", "ttsim", "ascalon", "atlantis", "risc-v"]
 URL_RE = re.compile(r"^https://.+")
 
 
