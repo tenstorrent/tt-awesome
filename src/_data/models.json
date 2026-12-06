@@ -1811,11 +1811,11 @@
     },
     {
      "arch": "blackhole",
-     "blurb": "gpt-oss-120b served with vLLM on four Blackhole chips (a QuietBox 2, P150x4, tensor parallel 4).",
+     "blurb": "OpenAI's gpt-oss-120b mixture-of-experts model (36 layers, 128 experts, 4 active per token), served with vLLM and vllm-tt-plugin on the four Blackhole chips of a QuietBox 2, tensor parallel 4.",
      "bundleKind": "vllm-plugin",
      "context": "128K",
      "decision": false,
-     "descriptionHead": "gpt-oss-120b served with vLLM on four Blackhole chips (a QuietBox 2, `P150x4`, tensor parallel 4). A lone request decodes through a fused batch-1 decode: DRAM-streaming expert matmuls that read the 128 BFP4 experts in place (one ND-sharded ",
+     "descriptionHead": "OpenAI's gpt-oss-120b mixture-of-experts model (36 layers, 128 experts, 4 active per token), served with vLLM and vllm-tt-plugin on the four Blackhole chips of a QuietBox 2, tensor parallel 4. One request decodes on the fused batch-1 decode",
      "devices": 4,
      "hardware": [
       {
@@ -1831,14 +1831,20 @@
       "name": null
      },
      "owner": "jashansinghTT",
-     "perf": null,
+     "perf": {
+      "board": "p150x4",
+      "chips": 4,
+      "decode": 242.7,
+      "measured": true,
+      "ttft": 105.0
+     },
      "readable": true,
      "reasoningParser": null,
      "repo": "jashansinghTT/gpt-oss-120b-blackhole-fast",
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "openai",
-     "updated": "2026-11-04"
+     "updated": "2026-12-02"
     },
     {
      "arch": "blackhole",
@@ -1949,7 +1955,7 @@
    ],
    "modelType": "LLM",
    "name": "gpt-oss-120b",
-   "newest": "2026-11-15",
+   "newest": "2026-12-02",
    "params": "120B",
    "perf": {
     "chips": null,
@@ -10143,6 +10149,113 @@
     {
      "arch": "blackhole",
      "blurb": "",
+     "bundleKind": "vllm",
+     "context": "256K",
+     "decision": false,
+     "descriptionHead": "",
+     "devices": 4,
+     "hardware": [
+      {
+       "key": "P300X2",
+       "listed": true,
+       "product": "BH QuietBox 2",
+       "raw": "P300x2"
+      }
+     ],
+     "license": null,
+     "owner": "moconnor",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": "gemma4",
+     "repo": "moconnor/gemma4-31b-qb2-regen",
+     "schema": "6",
+     "task": null,
+     "toolParser": "gemma4",
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [
+    {
+     "checked": false,
+     "id": "opencode",
+     "note": "Tool calling: gemma4",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "pi",
+     "note": "Tool calling: gemma4",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "aider",
+     "note": "Tool calling: gemma4",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "qwencode",
+     "note": "Tool calling: gemma4",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "hermes",
+     "note": "Tool calling: gemma4",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "openwebui",
+     "note": "Any chat model",
+     "type": "Web service"
+    },
+    {
+     "checked": false,
+     "id": "anythingllm",
+     "note": "Any chat model",
+     "type": "Web service"
+    }
+   ],
+   "family": "gemma",
+   "hardware": [
+    "BH QuietBox 2"
+   ],
+   "id": "gemma-4-31b-it-qb2-ttq",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the original model's Hugging Face card",
+   "kindInferred": false,
+   "licenses": [],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Gemma-4-31B-IT-QB2-ttq",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": "gemma4",
+   "rows": [],
+   "serve": "moconnor/gemma4-31b-qb2-regen",
+   "singleCard": false,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Published as 1 tt-model bundle by moconnor.",
+   "toolParser": "gemma4",
+   "upstream": "moconnor/Gemma-4-31B-IT-QB2-ttq",
+   "weights": "moconnor/Gemma-4-31B-IT-QB2-ttq"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "",
      "bundleKind": "vllm-plugin",
      "context": "128K",
      "decision": false,
@@ -10447,6 +10560,43 @@
     },
     {
      "arch": "blackhole",
+     "blurb": "gpt-oss-20b, a 21B-parameter mixture-of-experts transformer (24 layers, 32 experts, 4 active per token, 3.6B active parameters) with the Harmony chat format, served with vLLM.",
+     "bundleKind": "vllm-plugin",
+     "context": "128K",
+     "decision": false,
+     "descriptionHead": "gpt-oss-20b, a 21B-parameter mixture-of-experts transformer (24 layers, 32 experts, 4 active per token, 3.6B active parameters) with the Harmony chat format, served with vLLM. Text in and out, with reasoning and tool calling, 131,072-token ",
+     "devices": 4,
+     "hardware": [
+      {
+       "key": "P300X2",
+       "listed": true,
+       "product": "BH QuietBox 2",
+       "raw": "p300x2"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "jerrywangTT",
+     "perf": {
+      "board": "p300x2",
+      "chips": 4,
+      "decode": 424.0,
+      "measured": true,
+      "ttft": 49.0
+     },
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "jerrywangTT/gpt-oss-20b-qb2",
+     "schema": "5.1",
+     "task": null,
+     "toolParser": "openai",
+     "updated": "2026-12-06"
+    },
+    {
+     "arch": "blackhole",
      "blurb": "gpt-oss-20b, OpenAI's 21B-parameter mixture-of-experts reasoning model (3.6B active parameters), served with vLLM for chat, reasoning and function calling.",
      "bundleKind": "vllm-plugin",
      "context": "128K",
@@ -10543,6 +10693,7 @@
    "hardware": [
     "BH 4xP150",
     "BH LoudBox",
+    "BH QuietBox 2",
     "p150",
     "p150x2"
    ],
@@ -10561,28 +10712,28 @@
    "modalities": null,
    "modelType": null,
    "name": "gpt-oss-20b",
-   "newest": "2026-11-15",
+   "newest": "2026-12-06",
    "params": null,
    "perf": {
-    "board": "p150",
-    "chips": 1,
-    "decode": 48.5,
-    "decodeText": "48",
-    "hardware": "p150",
+    "board": "p300x2",
+    "chips": 4,
+    "decode": 424.0,
+    "decodeText": "424",
+    "hardware": "BH QuietBox 2",
     "measured": true,
-    "ttft": 209.0,
-    "ttftText": "209 ms"
+    "ttft": 49.0,
+    "ttftText": "49 ms"
    },
    "purpose": null,
    "purposeFrom": null,
    "reasoningParser": "openai_gptoss",
    "rows": [],
-   "serve": "changh95/gpt-oss-20b-p150x8",
+   "serve": "jerrywangTT/gpt-oss-20b-qb2",
    "singleCard": true,
    "source": "tt-model bundle",
    "status": null,
    "studio": null,
-   "summary": "gpt-oss-20b, OpenAI's 21B-parameter mixture-of-experts reasoning model (3.6B active parameters), served with vLLM for chat, reasoning and function calling.",
+   "summary": "gpt-oss-20b, a 21B-parameter mixture-of-experts transformer (24 layers, 32 experts, 4 active per token, 3.6B active parameters) with the Harmony chat format, served with vLLM.",
    "toolParser": "openai",
    "upstream": "openai/gpt-oss-20b",
    "weights": "openai/gpt-oss-20b"
@@ -11175,7 +11326,7 @@
      "schema": "5.1",
      "task": null,
      "toolParser": "inkling",
-     "updated": "2026-11-30"
+     "updated": "2026-12-03"
     }
    ],
    "clients": [
@@ -11244,7 +11395,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Inkling-2-Mini",
-   "newest": "2026-11-30",
+   "newest": "2026-12-03",
    "params": null,
    "perf": {
     "board": "p300x2",
@@ -11307,7 +11458,7 @@
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "inkling2",
-     "updated": "2026-12-02"
+     "updated": "2026-12-04"
     }
    ],
    "clients": [
@@ -11372,7 +11523,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150",
-   "newest": "2026-12-02",
+   "newest": "2026-12-04",
    "params": null,
    "perf": {
     "board": "p150",
@@ -14049,6 +14200,76 @@
    "toolParser": "motif",
    "upstream": "Motif-Technologies/Motif-3",
    "weights": "Motif-Technologies/Motif-3"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "Nemotron-3.5-Parse parses a document page image: it returns the page's text in reading order as blocks with a semantic class and a bounding box, tables as LaTeX, chart data as tables, and the whole page as Markdown.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Nemotron-3.5-Parse (0.63B parameters) parses a document page image: it returns the page's text in reading order as blocks with a semantic class (title, section header, text, list item, table, chart, picture, caption, formula, page header or",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "openmdw-1.1",
+      "link": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/ea2e1fe486bea3e7d0d505df9bafa4ad562407a0/LICENSE",
+      "name": "OpenMDW-1.1"
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/Nemotron-3.5-Parse",
+     "schema": "5.1",
+     "task": "image-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "Nemotron",
+   "hardware": [
+    "p150"
+   ],
+   "id": "nemotron-3-5-parse",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Image to text",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "openmdw-1.1"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Nemotron-3.5-Parse",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/Nemotron-3.5-Parse",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Nemotron-3.5-Parse parses a document page image: it returns the page's text in reading order as blocks with a semantic class and a bounding box, tables as LaTeX, chart data as tables, and the whole page as Markdown.",
+   "toolParser": null,
+   "upstream": "nvidia/Nemotron-3.5-Parse",
+   "weights": "nvidia/Nemotron-3.5-Parse"
   },
   {
    "bundles": [
@@ -17210,7 +17431,7 @@
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "qwen3_coder",
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "arch": "blackhole",
@@ -17247,7 +17468,7 @@
      "schema": "5.1",
      "task": "text-generation",
      "toolParser": "qwen3_coder",
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "arch": "blackhole",
@@ -17340,7 +17561,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150",
-   "newest": "2026-12-02",
+   "newest": "2026-12-03",
    "params": null,
    "perf": {
     "board": "p150",
@@ -17365,6 +17586,113 @@
    "toolParser": "qwen3_coder",
    "upstream": "Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150",
    "weights": "Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "",
+     "bundleKind": "vllm",
+     "context": "256K",
+     "decision": false,
+     "descriptionHead": "",
+     "devices": 4,
+     "hardware": [
+      {
+       "key": "P300X2",
+       "listed": true,
+       "product": "BH QuietBox 2",
+       "raw": "P300x2"
+      }
+     ],
+     "license": null,
+     "owner": "moconnor",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": "qwen3",
+     "repo": "moconnor/qwen3.8-27b-qb2-regen",
+     "schema": "6",
+     "task": null,
+     "toolParser": "qwen3_coder",
+     "updated": "2026-12-03"
+    }
+   ],
+   "clients": [
+    {
+     "checked": false,
+     "id": "opencode",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "pi",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "aider",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "qwencode",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "hermes",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "openwebui",
+     "note": "Any chat model",
+     "type": "Web service"
+    },
+    {
+     "checked": false,
+     "id": "anythingllm",
+     "note": "Any chat model",
+     "type": "Web service"
+    }
+   ],
+   "family": "Qwen",
+   "hardware": [
+    "BH QuietBox 2"
+   ],
+   "id": "qwen3-8-27b-qb2-ttq",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the original model's Hugging Face card",
+   "kindInferred": false,
+   "licenses": [],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Qwen3.8-27B-QB2-ttq",
+   "newest": "2026-12-03",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": "qwen3",
+   "rows": [],
+   "serve": "moconnor/qwen3.8-27b-qb2-regen",
+   "singleCard": false,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Published as 1 tt-model bundle by moconnor.",
+   "toolParser": "qwen3_coder",
+   "upstream": "moconnor/Qwen3.8-27B-QB2-ttq",
+   "weights": "moconnor/Qwen3.8-27B-QB2-ttq"
   },
   {
    "bundles": [
@@ -17403,7 +17731,7 @@
      "schema": "5.1",
      "task": "image-text-to-text",
      "toolParser": "qwen3_coder",
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     }
    ],
    "clients": [
@@ -17468,7 +17796,7 @@
    "modalities": null,
    "modelType": null,
    "name": "Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150",
-   "newest": "2026-12-02",
+   "newest": "2026-12-03",
    "params": null,
    "perf": {
     "board": "p150",
@@ -17895,6 +18223,220 @@
    "toolParser": null,
    "upstream": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
    "weights": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "",
+     "bundleKind": "vllm",
+     "context": "256K",
+     "decision": false,
+     "descriptionHead": "",
+     "devices": 4,
+     "hardware": [
+      {
+       "key": "P300X2",
+       "listed": true,
+       "product": "BH QuietBox 2",
+       "raw": "P300x2"
+      }
+     ],
+     "license": null,
+     "owner": "apbernalTT",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": "qwen3",
+     "repo": "apbernalTT/qwen3.8-flash-next-qb2-regen",
+     "schema": "6",
+     "task": null,
+     "toolParser": "qwen3_coder",
+     "updated": "2026-12-04"
+    }
+   ],
+   "clients": [
+    {
+     "checked": false,
+     "id": "opencode",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "pi",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "aider",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "qwencode",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "hermes",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "openwebui",
+     "note": "Any chat model",
+     "type": "Web service"
+    },
+    {
+     "checked": false,
+     "id": "anythingllm",
+     "note": "Any chat model",
+     "type": "Web service"
+    }
+   ],
+   "family": "Qwen",
+   "hardware": [
+    "BH QuietBox 2"
+   ],
+   "id": "qwen3-8-flash-next-qb2-ttq",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the original model's Hugging Face card",
+   "kindInferred": false,
+   "licenses": [],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Qwen3.8-Flash-Next-QB2-ttq",
+   "newest": "2026-12-04",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": "qwen3",
+   "rows": [],
+   "serve": "apbernalTT/qwen3.8-flash-next-qb2-regen",
+   "singleCard": false,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Published as 1 tt-model bundle by apbernalTT.",
+   "toolParser": "qwen3_coder",
+   "upstream": "apbernalTT/Qwen3.8-Flash-Next-QB2-ttq",
+   "weights": "apbernalTT/Qwen3.8-Flash-Next-QB2-ttq"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "",
+     "bundleKind": "vllm",
+     "context": "256K",
+     "decision": false,
+     "descriptionHead": "",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "P150"
+      }
+     ],
+     "license": null,
+     "owner": "tt-hous",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": "qwen3",
+     "repo": "tt-hous/qwen4-35b-a3b-p150-regen",
+     "schema": "6",
+     "task": null,
+     "toolParser": "qwen3_coder",
+     "updated": "2026-12-04"
+    }
+   ],
+   "clients": [
+    {
+     "checked": false,
+     "id": "opencode",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "pi",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "aider",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "qwencode",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "hermes",
+     "note": "Tool calling: qwen3_coder",
+     "type": "Terminal"
+    },
+    {
+     "checked": false,
+     "id": "openwebui",
+     "note": "Any chat model",
+     "type": "Web service"
+    },
+    {
+     "checked": false,
+     "id": "anythingllm",
+     "note": "Any chat model",
+     "type": "Web service"
+    }
+   ],
+   "family": "Qwen",
+   "hardware": [
+    "p150"
+   ],
+   "id": "qwen4-35b-a3b-p150-ttq",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the original model's Hugging Face card",
+   "kindInferred": false,
+   "licenses": [],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "Qwen4-35B-A3B-p150-ttq",
+   "newest": "2026-12-04",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": "qwen3",
+   "rows": [],
+   "serve": "tt-hous/qwen4-35b-a3b-p150-regen",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Published as 1 tt-model bundle by tt-hous.",
+   "toolParser": "qwen3_coder",
+   "upstream": "tt-hous/Qwen4-35B-A3B-p150-ttq",
+   "weights": "tt-hous/Qwen4-35B-A3B-p150-ttq"
   },
   {
    "bundles": [
@@ -18567,6 +19109,76 @@
    "toolParser": null,
    "upstream": "changh95/sceneseg-p150",
    "weights": "changh95/sceneseg-p150"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
+     "blurb": "schift-ocr-1-beta reads a Korean document page and writes it in reading order as layout blocks: each block is a label with a box in 0-1000 page coordinates, followed by its content, tables as HTML.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "schift-ocr-1-beta reads a Korean document page and writes it in reading order as layout blocks: each block is a label (title, text, table, footer, image, ...) with a box in 0-1000 page coordinates, followed by its content, tables as HTML (m",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/schift-ocr-1-beta",
+     "schema": "5.1",
+     "task": "image-text-to-text",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "schift",
+   "hardware": [
+    "p150"
+   ],
+   "id": "schift-ocr-1-beta",
+   "impls": [],
+   "inSpec": false,
+   "kind": "VLM",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "schift-ocr-1-beta",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": "OCR",
+   "purposeFrom": "the tags on the original model's Hugging Face card",
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/schift-ocr-1-beta",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "schift-ocr-1-beta reads a Korean document page and writes it in reading order as layout blocks: each block is a label with a box in 0-1000 page coordinates, followed by its content, tables as HTML.",
+   "toolParser": null,
+   "upstream": "schift-io/schift-ocr-1-beta",
+   "weights": "schift-io/schift-ocr-1-beta"
   },
   {
    "bundles": [
@@ -19637,6 +20249,76 @@
    "bundles": [
     {
      "arch": "blackhole",
+     "blurb": "Whisper large-v3-turbo (809 M parameters) transcribes speech in 100 languages, identifies the language and returns segment and word timestamps.",
+     "bundleKind": "tt-dit-server",
+     "context": null,
+     "decision": false,
+     "descriptionHead": "Whisper large-v3-turbo (809 M parameters) transcribes speech in 100 languages, identifies the language and returns segment and word timestamps. It is Whisper large-v3 with the decoder pruned from 32 to 4 layers and fine-tuned: an audio enco",
+     "devices": 1,
+     "hardware": [
+      {
+       "key": "P150",
+       "listed": true,
+       "product": "p150",
+       "raw": "p150"
+      }
+     ],
+     "license": {
+      "id": "apache-2.0",
+      "link": null,
+      "name": null
+     },
+     "owner": "changh95",
+     "perf": null,
+     "readable": true,
+     "reasoningParser": null,
+     "repo": "changh95/whisper-large-v3-turbo",
+     "schema": "5.1",
+     "task": "automatic-speech-recognition",
+     "toolParser": null,
+     "updated": "2026-12-02"
+    }
+   ],
+   "clients": [],
+   "family": "whisper",
+   "hardware": [
+    "p150"
+   ],
+   "id": "whisper-large-v3-turbo",
+   "impls": [],
+   "inSpec": false,
+   "kind": "Speech-to-text",
+   "kindFrom": "the task tag on the bundle's card",
+   "kindInferred": false,
+   "licenses": [
+    "apache-2.0"
+   ],
+   "minDiskGb": null,
+   "minRamGb": null,
+   "modalities": null,
+   "modelType": null,
+   "name": "whisper-large-v3-turbo",
+   "newest": "2026-12-02",
+   "params": null,
+   "perf": null,
+   "purpose": null,
+   "purposeFrom": null,
+   "reasoningParser": null,
+   "rows": [],
+   "serve": "changh95/whisper-large-v3-turbo",
+   "singleCard": true,
+   "source": "tt-model bundle",
+   "status": null,
+   "studio": null,
+   "summary": "Whisper large-v3-turbo (809 M parameters) transcribes speech in 100 languages, identifies the language and returns segment and word timestamps.",
+   "toolParser": null,
+   "upstream": "openai/whisper-large-v3-turbo",
+   "weights": "openai/whisper-large-v3-turbo"
+  },
+  {
+   "bundles": [
+    {
+     "arch": "blackhole",
      "blurb": "X-VLA base, a 0.88B-parameter cross-embodiment vision-language-action model: a Florence-2 encoder (DaViT image encoder and BART text encoder, 0.57B) feeds a 24-block soft-prompted flow-matching transformer (0.31B).",
      "bundleKind": "tt-dit-server",
      "context": null,
@@ -19705,7 +20387,7 @@
   }
  ],
  "spec": {
-  "commit": "aa46218e2",
+  "commit": "f5abc7c10",
   "release": "0.26.1"
  },
  "unclassified": [],
