@@ -11,9 +11,9 @@
     "updatedAt": "2026-11-08T02:11:05Z"
   },
   "https://github.com/tenstorrent/skills": {
-    "stars": 18,
-    "updatedAt": "2026-11-30T11:34:48Z",
-    "starsReported": 17
+    "stars": 19,
+    "updatedAt": "2026-12-07T17:12:44Z",
+    "starsReported": 19
   },
   "https://github.com/moritztng/tt-bio-bringup": {
     "stars": 0,
@@ -238,106 +238,106 @@
     "changelog_excerpt": "# Changelog\n\nAll notable changes to TT-Atom are recorded here. Versioning is [SemVer](https://semver.org);\nreleases are cut only from a commit that has passed the on-hardware release gate \u2014 accuracy\nparity, no OOM across the supported size range, no perf or UX regression, and a clean install\nsmoke (see `RELEASING.md`).\n\n## [Unreleased]\n\nBehaviour changes are all in the knobs and the caches, not in the models: every numeric path is\nbyte-identical to 0.3.0.\n\n### Added\n- MACE-MP-0b3 medium (MIT weights), energy and forces on one Blackhole chip: `MaceCalculator`,\n  `docs/mace-port.md`. An accuracy port (0.8 meV/atom, 1.7 meV/A force MAE against float64 on the\n  golden); about 0.85 ms per atom per step, no per-dollar claim.\n- TensorNet-MatPES-PBE-v2025.1 (BSD-3 weights), energy and forces on one Blackhole chip:\n  `TensorNetCalculator`, `tools/export_tensornet_weights.py`, `docs/tensornet-port.md`. About\n  1 meV/atom and 2 meV/A force MAE against matgl float64; 11.8k atoms/s at 4096 Si atoms under MD\n  with list rebuilds paid (AICLK 1350 MHz). No GPU comparison, no per-dollar claim.\n\n### Changed\n- Orb's `--fast` (bf8 hidden activations) is removed. It was 4.5% faster at 1000 atoms for about\n  three times the force error, no faster at 216 and 512, and it crashed at 2016. The flag and the\n  `fast=` argument of `OrbCalculator` are still accepted and do nothing, so no caller breaks. UMA's\n  `--fast` is unchanged.\n- The Orb GPU comparison in `docs/orb-port.md` is redone as one protocol on both sides. The GPU now\n  runs at its fastest setting (TF32, whole step in one CUDA graph, frozen neighbour list, batched\n  across cells to fill the GPU) instead of the stock calculator, B200 is added, and every leg is\n  graded against the same float64 forces. Peak packed throughput is 66,360 atoms/s on H200 and\n  106,600 atoms/s on B200. One TT chip at 1350 MHz delivers 2.6x to 3.0x the throughput per dollar\n  of a packed H200 and 2.2x to 2.5x of a packed B200 (216 to 2016 Si atoms), down from the 4.4x to\n  9.1x quoted before. Raw results are in `benchmarks/orb_fair/`.\n- `tt_atom` now sets `TT_METAL_OPERATION_TIMEOUT_SECONDS=120` via `setdefault` on import, so a\n  wedged device op fails fast instead of hanging indefinitely while preserving any caller override.\n\n### Fixed\n- `ttnn.concat` on tensors below rank 4 is lifted to rank 4 in TT-Atom before it reaches ttnn. ttnn could hand a\n  rank-2 concat and a rank-4 concat of the same parts one cached program and return garbage for the second. No\n  shipped model carries such a pair, so no number moves.\n- UMA on the stock `ttnn` wheel opened the card and then died with `AttributeError: ... has no\n  attribute 'fused_rotate'`. `TTAtomCalculator` now stops before the device opens and says UMA needs\n  the source tt-metal build from the README, while Orb-v3, MACE and TensorNet run on the stock wheel.\n- `OrbCalculator` given a test golden (`tests/gen_golden_orb.py`) instead of a weight export raised\n  `KeyError: 'cutoff'`. It now says"
   },
   "https://github.com/moritztng/tt-bio": {
-    "stars": 134,
-    "updatedAt": "2026-12-01T23:38:46Z",
+    "stars": 143,
+    "updatedAt": "2026-12-09T11:41:27Z",
     "releases": [
       {
-        "tagName": "v0.49.0",
-        "name": "v0.49.0",
-        "publishedAt": "2026-11-29T20:21:48Z",
-        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.49.0",
+        "tagName": "v0.58.1",
+        "name": "v0.58.1",
+        "publishedAt": "2026-12-12T13:18:29Z",
+        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.58.1",
         "prerelease": false,
         "assets": [
           {
-            "name": "tt_bio-0.49.0-py3-none-any.whl",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.49.0/tt_bio-0.49.0-py3-none-any.whl",
-            "size": 8005998
+            "name": "tt_bio-0.58.1-py3-none-any.whl",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.58.1/tt_bio-0.58.1-py3-none-any.whl",
+            "size": 8933967
           },
           {
-            "name": "tt_bio-0.49.0.tar.gz",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.49.0/tt_bio-0.49.0.tar.gz",
-            "size": 9025027
+            "name": "tt_bio-0.58.1.tar.gz",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.58.1/tt_bio-0.58.1.tar.gz",
+            "size": 10034041
           }
         ]
       },
       {
-        "tagName": "v0.48.0",
-        "name": "v0.48.0",
-        "publishedAt": "2026-11-28T20:41:33Z",
-        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.48.0",
+        "tagName": "v0.58.0",
+        "name": "v0.58.0",
+        "publishedAt": "2026-12-11T07:42:38Z",
+        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.58.0",
         "prerelease": false,
         "assets": [
           {
-            "name": "tt_bio-0.48.0-py3-none-any.whl",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.48.0/tt_bio-0.48.0-py3-none-any.whl",
-            "size": 7936238
+            "name": "tt_bio-0.58.0-py3-none-any.whl",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.58.0/tt_bio-0.58.0-py3-none-any.whl",
+            "size": 8933017
           },
           {
-            "name": "tt_bio-0.48.0.tar.gz",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.48.0/tt_bio-0.48.0.tar.gz",
-            "size": 8910911
+            "name": "tt_bio-0.58.0.tar.gz",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.58.0/tt_bio-0.58.0.tar.gz",
+            "size": 10032633
           }
         ]
       },
       {
-        "tagName": "v0.47.0",
-        "name": "v0.47.0",
-        "publishedAt": "2026-11-28T12:41:38Z",
-        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.47.0",
+        "tagName": "v0.57.0",
+        "name": "v0.57.0",
+        "publishedAt": "2026-12-10T07:01:39Z",
+        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.57.0",
         "prerelease": false,
         "assets": [
           {
-            "name": "tt_bio-0.47.0-py3-none-any.whl",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.47.0/tt_bio-0.47.0-py3-none-any.whl",
-            "size": 7910066
+            "name": "tt_bio-0.57.0-py3-none-any.whl",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.57.0/tt_bio-0.57.0-py3-none-any.whl",
+            "size": 8882412
           },
           {
-            "name": "tt_bio-0.47.0.tar.gz",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.47.0/tt_bio-0.47.0.tar.gz",
-            "size": 8873588
+            "name": "tt_bio-0.57.0.tar.gz",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.57.0/tt_bio-0.57.0.tar.gz",
+            "size": 9972172
           }
         ]
       },
       {
-        "tagName": "v0.46.0",
-        "name": "v0.46.0",
-        "publishedAt": "2026-11-27T22:41:36Z",
-        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.46.0",
+        "tagName": "v0.56.0",
+        "name": "v0.56.0",
+        "publishedAt": "2026-12-09T20:41:41Z",
+        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.56.0",
         "prerelease": false,
         "assets": [
           {
-            "name": "tt_bio-0.46.0-py3-none-any.whl",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.46.0/tt_bio-0.46.0-py3-none-any.whl",
-            "size": 7476384
+            "name": "tt_bio-0.56.0-py3-none-any.whl",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.56.0/tt_bio-0.56.0-py3-none-any.whl",
+            "size": 8881951
           },
           {
-            "name": "tt_bio-0.46.0.tar.gz",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.46.0/tt_bio-0.46.0.tar.gz",
-            "size": 8371761
+            "name": "tt_bio-0.56.0.tar.gz",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.56.0/tt_bio-0.56.0.tar.gz",
+            "size": 9972094
           }
         ]
       },
       {
-        "tagName": "v0.45.2",
-        "name": "v0.45.2",
-        "publishedAt": "2026-11-25T05:41:32Z",
-        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.45.2",
+        "tagName": "v0.55.0",
+        "name": "v0.55.0",
+        "publishedAt": "2026-12-09T06:41:34Z",
+        "url": "https://github.com/moritztng/tt-bio/releases/tag/v0.55.0",
         "prerelease": false,
         "assets": [
           {
-            "name": "tt_bio-0.45.2-py3-none-any.whl",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.45.2/tt_bio-0.45.2-py3-none-any.whl",
-            "size": 7263946
+            "name": "tt_bio-0.55.0-py3-none-any.whl",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.55.0/tt_bio-0.55.0-py3-none-any.whl",
+            "size": 8881729
           },
           {
-            "name": "tt_bio-0.45.2.tar.gz",
-            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.45.2/tt_bio-0.45.2.tar.gz",
-            "size": 8077771
+            "name": "tt_bio-0.55.0.tar.gz",
+            "url": "https://github.com/moritztng/tt-bio/releases/download/v0.55.0/tt_bio-0.55.0.tar.gz",
+            "size": 9971942
           }
         ]
       }
     ],
-    "changelog_excerpt": "# Changelog\n\nAll notable changes to TT-Bio are recorded here. Versioning is [SemVer](https://semver.org);\nreleases are cut from a commit that has passed the on-hardware test suite (see `RELEASING.md`).\n\n## [Unreleased]\n\n### Added\n- **CellGemma (`tt-bio perturb`).** Self-contained `google/cellgemma-e4b` ttnn port and `tt-bio perturb` CLI for\n  single-cell transcriptional perturbation prediction, supporting small molecules (`--drug-name`, `--smiles`,\n  `--concentration`), CRISPR knockdowns (`--gene-knockdown`), cytokines (`--cytokine`), clinical treatments\n  (`--treatment`), bundled or file control cells (`--control-dataset`, `--cell-idx`, `--cell-input`), pretrained\n  expression decoders (`--decoder`, `--no-decoder`), batch screening (`--batch`, `--batch-size`), generation and\n  I/O options (`--temperature`, `--max-new-tokens`, `--output-dir`, `--model-dir`, `--seed`, `--backend`). See\n  [`docs/cellgemma.md`](docs/cellgemma.md). On a 32-chip Blackhole Galaxy (1281-1350 MHz), CellGemma reaches\n  12.58 simulations/s, 5.18x simulations per dollar vs a DGX B200 with prefix caching (6.42x vs cold-prompt BF16).\n- **OpenDDE v2 (`--model opendde-v2`).** The new OpenDDE from Aureka runs on Tenstorrent from its release day, on Wormhole and Blackhole, with every input upstream ships, including the new `distance_constraint`. See [`docs/opendde-v2.md`](docs/opendde-v2.md). Per dollar of hardware, a Wormhole Galaxy predicts 3.4x to 4.5x as many structures as a DGX B200 at 256/512/1024 tokens, on the same recipe (see [benchmarks](https://tt-bio.com/benchmarks/)).\n\n### Changed\n- **BoltzGen `--fast` is about 3 % faster on Blackhole.** Token-DiT AdaLN now runs as one fused `ln_split` program\n  (`adaln_at`, already on by default on Wormhole). On one Blackhole chip at 1343 MHz median, 514-token designs drop\n  from 18.38 to 17.83 s each and pass the 40-design fast accuracy grade (`design_iptm` -0.021 [-0.055, +0.013],\n  `design_ptm` +0.022, filter 40/40). Normal mode is unchanged.\n- **RFD4-Proteina fuses pair bias into the pair transition on Blackhole, about 1 % faster at 512 tokens.**\n  The pair transition now writes the next attention group's pair biases directly in 64 B rows (`pair_bias_fuse`,\n  already on by default on Wormhole, now also on Blackhole normal and `--fast`). On one p300c chip at 1212 to\n  1225 MHz (base 1231 to 1237 MHz), 512-token designs drop from 20.05 to 19.86 s each (1.010x) and pass the\n  binder accuracy grade (32 designs a side, Rg KS p 0.999). Designs can differ from 0.49.0's for the same seed.\n- **BoltzGen normal mode is about 2 % faster on Blackhole, with identical designs.** The trunk's outer-product\n  mean and triangle-multiplication products take the layouts Wormhole already uses. One Blackhole chip at about\n  1340 MHz: 18.56 to 18.23 s a design (414-residue target, 100-residue binder); the output files are byte-identical.\n- **RFD4-Proteina runs more designs per call from 224 to 512 tokens, 1.04x to 1.12x faster a design on\n  Blackhole.*"
+    "changelog_excerpt": "# Changelog\n\nAll notable changes to TT-Bio are recorded here. Versioning is [SemVer](https://semver.org);\nreleases are cut from a commit that has passed the on-hardware test suite (see `RELEASING.md`).\n\n## [Unreleased]\n\n## [0.58.1] - 2026-12-12\n\n### Fixed\n- **RFD4 checkpoint and CFG forwarding in controller/worker mode.** `tt-bio serve` controller and\n  worker paths now forward `--checkpoint`, `--cond-spec`, `--guidance-w`, `--cfg-weights`, and\n  `--ablate-channels` end to end for conditioned RFD4 design jobs.\n- **BioEmu-2 live progress and confidence display.** Fixed `progress_fn` and `NO_CONFIDENCE`\n  handling in `tt-bio predict --model bioemu2`.\n- **Blackhole grid neutrality and Boltz-2 normal-mode tuning.** Capped Protenix-v2 `dit_shoist_mm`\n  `minimal_matmul` `gx` at 8 for p150a/p300c grid neutrality, and enabled graded Blackhole\n  normal-mode `triatt_k1` + `triatt_ln` on Boltz-2 (-3 to -5% on p150a).\n\n## [0.58.0] - 2026-12-11\n\n### Added\n- **BioEmu-2 conformational ensemble sampling.** `tt-bio predict --model bioemu2` runs BioEmu-2\n  for protein, RNA, DNA, and SMILES ligand equilibrium conformational sampling on Wormhole and\n  Blackhole with full-step `ttnn` trace capture and 32-token bucketing.\n- **RFD4 classifier-free guidance (CFG) and channel ablation.** `tt-bio design --model rfd4` now\n  supports `--guidance-w` (global CFG scale; `1.0` off, `0.0` unconditional), `--cfg-weights`\n  (per-channel CFG weights as inline JSON or a `.json` file), and `--ablate-channels`\n  (comma-separated conditioning channels to disable during inference) for conditioned checkpoints\n  (`--checkpoint` + `--cond-spec`).\n\n### Fixed\n- **Multi-card `tt-bio affinity` reruns into the same `--out_dir` (#41).** `_affinity_across_cards`\n  now removes existing `processed/card*` directories before replacing them (avoiding\n  `OSError: [Errno 39] Directory not empty`), clears stale `.card*` scratch directories before\n  spawning shards, and verifies every card produced `affinity.csv` before merging outputs into\n  `--out_dir`.\n\n### Changed\n- **ESMFold2 avoids per-length MSA encoder recompiles.** `MSAEncoder` now buckets to the token\n  bucket length with `pair_mask` and `-1e9` attention masking, matching unbucketed outputs within\n  1 bf16 ULP (0.15-0.16 % relative error) with no mode or accuracy-bar change. On one Wormhole\n  Galaxy chip at 1000 MHz (depth-128 MSA), previously unseen sequence lengths drop from 29.05 to\n  22.37 s (-23.0 %) at 505 residues and from 31.00 to 22.49 s (-27.5 %) at 507 residues; seen\n  `msa_s` drops from 0.463 to 0.326 s.\n- **Mol-1 is faster on Wormhole in both normal and `--fast` modes.** Wormhole-tuned triangle-multiplication,\n  triangle-attention, attention-pair-bias, and fp32 diffusion-transformer/EDM levers (`MOL1_WH`, with\n  `trimul_t2` and `atom_mm16` scoped to `MOL1_WH_FAST`) are enabled by default on Wormhole. On one Wormhole\n  Galaxy chip at 1000 MHz, a 512-token 5-sample fold drops from 177.66 to 164.56 s (-7.4 %) in normal mode\n  and from"
   },
   "https://github.com/tenstorrent/tt-blacksmith": {
     "stars": 20,
@@ -356,8 +356,77 @@
   },
   "https://github.com/danielisraeli2409-jpg/tt-finetune": {
     "stars": 5,
-    "updatedAt": "2026-11-19T17:03:45Z",
+    "updatedAt": "2026-12-11T07:20:43Z",
     "releases": [
+      {
+        "tagName": "v0.3",
+        "name": "TT-Finetune 0.3",
+        "publishedAt": "2026-12-11T06:29:08Z",
+        "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/tag/v0.3",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "tt_finetune-0.3-py3-none-any.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune-0.3-py3-none-any.whl",
+            "size": 6561
+          },
+          {
+            "name": "tt_finetune_core-0.3-py3-none-any.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_core-0.3-py3-none-any.whl",
+            "size": 1656959
+          },
+          {
+            "name": "tt_finetune_data-0.3-py3-none-any.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_data-0.3-py3-none-any.whl",
+            "size": 93765
+          },
+          {
+            "name": "tt_finetune_engine-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_engine-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 30938125
+          },
+          {
+            "name": "tt_finetune_kernels-0.3-py3-none-any.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_kernels-0.3-py3-none-any.whl",
+            "size": 1498647
+          },
+          {
+            "name": "tt_finetune_runtime-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 984315
+          },
+          {
+            "name": "tt_finetune_runtime_payload_001-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime_payload_001-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 83773804
+          },
+          {
+            "name": "tt_finetune_runtime_payload_002-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime_payload_002-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 83773804
+          },
+          {
+            "name": "tt_finetune_runtime_payload_003-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime_payload_003-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 83773804
+          },
+          {
+            "name": "tt_finetune_runtime_payload_004-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime_payload_004-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 83773804
+          },
+          {
+            "name": "tt_finetune_runtime_payload_005-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime_payload_005-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 83773804
+          },
+          {
+            "name": "tt_finetune_runtime_payload_006-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "url": "https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3/tt_finetune_runtime_payload_006-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+            "size": 83773799
+          }
+        ]
+      },
       {
         "tagName": "demo-2026-08-29",
         "name": "tt-finetune Blackhole P150a Demo",
@@ -402,9 +471,23 @@
   },
   "https://github.com/tenstorrent/tt-inference-server": {
     "stars": 79,
-    "updatedAt": "2026-11-29T20:09:44Z",
+    "updatedAt": "2026-12-08T11:02:08Z",
     "starsReported": 15,
     "releases": [
+      {
+        "tagName": "v0.27.0",
+        "name": "v0.27.0",
+        "publishedAt": "2026-12-11T11:53:06Z",
+        "url": "https://github.com/tenstorrent/tt-inference-server/releases/tag/v0.27.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "v0.27.0-release_artifacts.zip",
+            "url": "https://github.com/tenstorrent/tt-inference-server/releases/download/v0.27.0/v0.27.0-release_artifacts.zip",
+            "size": 50564175
+          }
+        ]
+      },
       {
         "tagName": "v0.26.1",
         "name": "v0.26.1",
@@ -460,20 +543,6 @@
             "size": 106716657
           }
         ]
-      },
-      {
-        "tagName": "v0.23.0",
-        "name": "v0.23.0",
-        "publishedAt": "2026-09-30T11:47:26Z",
-        "url": "https://github.com/tenstorrent/tt-inference-server/releases/tag/v0.23.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "v0.23.0-release_artifacts.zip",
-            "url": "https://github.com/tenstorrent/tt-inference-server/releases/download/v0.23.0/v0.23.0-release_artifacts.zip",
-            "size": 394797
-          }
-        ]
       }
     ]
   },
@@ -482,9 +551,9 @@
     "updatedAt": "2026-01-06T20:42:56Z"
   },
   "https://github.com/tenstorrent/tt-lab": {
-    "stars": 4,
-    "updatedAt": "2026-11-27T21:20:36Z",
-    "starsReported": 3
+    "stars": 5,
+    "updatedAt": "2026-12-07T11:47:27Z",
+    "starsReported": 5
   },
   "https://github.com/zoecarver/tt-lang-models": {
     "stars": 8,
@@ -898,6 +967,10 @@
     "stars": 4,
     "updatedAt": "2026-09-09T15:10:37Z"
   },
+  "https://github.com/simbilod/tt-moeoffload": {
+    "stars": 6,
+    "updatedAt": "2026-12-10T22:57:45Z"
+  },
   "https://github.com/scaleresearch/tt-rl": {
     "stars": 6,
     "updatedAt": "2026-11-06T22:04:09Z",
@@ -905,12 +978,19 @@
   },
   "https://github.com/tenstorrent/tt-studio": {
     "stars": 52,
-    "updatedAt": "2026-11-13T16:12:02Z",
-    "starsReported": 13,
+    "updatedAt": "2026-12-07T02:53:17Z",
+    "starsReported": 14,
     "releases": [
       {
+        "tagName": "v2.13.1",
+        "name": "v2.13.1",
+        "publishedAt": "2026-12-12T03:11:57Z",
+        "url": "https://github.com/tenstorrent/tt-studio/releases/tag/v2.13.1",
+        "prerelease": false
+      },
+      {
         "tagName": "v2.13.0",
-        "name": "TT Studio v2.13.0",
+        "name": "v2.13.0",
         "publishedAt": "2026-11-04T17:16:29Z",
         "url": "https://github.com/tenstorrent/tt-studio/releases/tag/v2.13.0",
         "prerelease": false
@@ -935,13 +1015,6 @@
         "publishedAt": "2026-08-28T20:42:54Z",
         "url": "https://github.com/tenstorrent/tt-studio/releases/tag/v2.10.1",
         "prerelease": false
-      },
-      {
-        "tagName": "v2.10.0",
-        "name": "v2.10.0",
-        "publishedAt": "2026-08-21T20:50:21Z",
-        "url": "https://github.com/tenstorrent/tt-studio/releases/tag/v2.10.0",
-        "prerelease": false
       }
     ]
   },
@@ -956,8 +1029,8 @@
     "changelog_excerpt": "# Changelog\n\nAll notable changes to this project will be documented here.\n\n## 2.0.0.dev0\n\n- `get_device_name` gives a Quasar device the Blackhole names (`P150`, `P300`,\n  `P150x4`, `P150x8`, `BHGLX`), so code keyed on those names runs on Quasar.\n- Establish `tt-transformers` as the standalone package for TTTv2 modules,\n  runtime components, sampling, and twelve experimental model families.\n- Add reproducible package builds and CPython 3.10/3.12 host validation.\n- Add serialized Wormhole and Blackhole hardware qualification policy.\n- Require `ttnn==0.79.0`. Trace capture now acknowledges its allocations to\n  ttnn's trace allocation tracker (tenstorrent/tt-metal#53735).\n- Rename the warmup override `trace_prefill_warmup_seq_lens` to\n  `prefill_warmup_seq_lens`.\n- Remove the TTTv1 sampler surface from `tt_transformers.sampling`\n  (`generator`, `tt_sampling`, `tt_penalties`). Use\n  `tt_transformers.modules.sampling`.\n- With any trace mode, a prefill bucket that has no captured trace is served\n  eager instead of failing. The first eager request per bucket logs one\n  warning, and the load logs which buckets are traced.\n- A traced configuration whose warmup lengths leave a servable prefill bucket\n  uncompiled is refused at load with a `ValueError`.\n- A `max_seq_len` that isn't a prefill bucket boundary now warms the bucket it\n  pads to.\n- Warmup compiles the prefix-cached variant of every prefill bucket a cached\n  prompt can reach, including the top one. A configuration whose `max_seq_len`\n  is itself the top bucket gains one such case per sampling path, captured as a\n  trace where that bucket is traced; the Llama-3.1-8B N300 trace region grows\n  to 70 MB for it.\n  The Qwen3-32B T3K trace region grows from 120 MB to 250 MB: its batch-32\n  cases gain three prefix-cached 1024 traces and a penalised twin of every\n  sampled warmup case, 23 traces in all, and need about 210 MB.\n- Default KV-cache sizing leaves room for the decode page table. A paged KV\n  cache narrower than the decode page table is refused at load with a\n  `ValueError`, instead of failing on the first decode step.\n- On-device greedy sampling breaks an exact logit tie by the lowest token id,\n  as host argmax does. Before, the pick depended on the batch slot and could\n  vary between runs.\n- vLLM serving of Qwen2.5-72B (T3K) and Qwen2.5-7B (N300) prefills prompts in\n  the 128-token bucket in fixed waves of four rows, padding a partial wave, and\n  warms exactly that shape. Under many concurrent short prompts, time to first\n  token falls by more than half against one prompt per pass; a lone short\n  prompt waits 85\u2013106 ms longer. Greedy output on these prompts is\n  deterministic but is the four-row pass's text, so it differs from one-row\n  prefill and from TTTv1: pinned greedy texts for these two models move once.\n\nThis is a developer preview. No model is promoted beyond the support status in\n`SUPPORT.md` and its example manifest."
   },
   "https://github.com/localai-org/vllm.cpp": {
-    "stars": 501,
-    "updatedAt": "2026-12-02T11:10:29Z",
+    "stars": 507,
+    "updatedAt": "2026-12-10T20:02:53Z",
     "preview_image": "https://raw.githubusercontent.com/localai-org/vllm.cpp/main/benchmarks/media/concurrency_race.gif",
     "releases": [
       {
@@ -1038,10 +1111,24 @@
     "starsReported": 11
   },
   "https://github.com/dstackai/dstack": {
-    "stars": 2327,
-    "updatedAt": "2026-12-02T09:44:19Z",
+    "stars": 2341,
+    "updatedAt": "2026-12-12T17:33:56Z",
     "preview_image": "https://raw.githubusercontent.com/dstackai/dstack/master/mkdocs/assets/images/dstack-logo.svg",
     "releases": [
+      {
+        "tagName": "0.22.11",
+        "name": "0.22.11",
+        "publishedAt": "2026-12-10T11:40:16Z",
+        "url": "https://github.com/dstackai/dstack/releases/tag/0.22.11",
+        "prerelease": false
+      },
+      {
+        "tagName": "0.22.10",
+        "name": "0.22.10",
+        "publishedAt": "2026-12-03T22:07:58Z",
+        "url": "https://github.com/dstackai/dstack/releases/tag/0.22.10",
+        "prerelease": false
+      },
       {
         "tagName": "0.22.9",
         "name": "0.22.9",
@@ -1062,20 +1149,6 @@
         "publishedAt": "2026-11-04T10:52:05Z",
         "url": "https://github.com/dstackai/dstack/releases/tag/0.22.7",
         "prerelease": false
-      },
-      {
-        "tagName": "0.22.6",
-        "name": "0.22.6",
-        "publishedAt": "2026-10-29T12:45:30Z",
-        "url": "https://github.com/dstackai/dstack/releases/tag/0.22.6",
-        "prerelease": false
-      },
-      {
-        "tagName": "0.22.5",
-        "name": "0.22.5",
-        "publishedAt": "2026-10-22T11:04:51Z",
-        "url": "https://github.com/dstackai/dstack/releases/tag/0.22.5",
-        "prerelease": false
       }
     ]
   },
@@ -1084,8 +1157,8 @@
     "updatedAt": "2026-09-10T08:48:31Z"
   },
   "https://github.com/Multicorewareinc/M-Stack": {
-    "stars": 22,
-    "updatedAt": "2026-10-26T04:31:08Z",
+    "stars": 23,
+    "updatedAt": "2026-12-09T19:44:50Z",
     "changelog_excerpt": "# Changelog\n\nNotable changes to this SDK. Format follows\n[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow\n[Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\nNothing has been released yet, so everything below is unreleased and the\npublic surface is still free to move.\n\n## [Unreleased]\n\n### Added\n\n- **The capability pattern.** The capability is the class and the\n  implementation is data: `Storage(type=\"longhorn\")` rather than\n  `LonghornStorage`. `multistack/capability.py` holds the shared\n  machinery \u2014 type validation, typed `options` matched against `type`,\n  namespace defaulting, driver dispatch and caching \u2014 so a new capability\n  declares its choices and its own fields rather than reimplementing any\n  of it. `docs/structure.md` describes the shape and how to extend it.\n- **`multistack.stack.Stack`**, a composition root. States which cluster\n  once, explicitly, and threads it into every spec; publishes what each\n  layer produced for the next (`record()`), and refuses to build a spec\n  whose `REQUIRES` name a capability that has published nothing. Not\n  ambient \u2014 nothing is read from the environment, and `stack.outputs`\n  shows exactly what will be filled in. Specs remain usable standalone.\n- **Declared dependencies.** Every spec carries `REQUIRES`:\n  `RKE2Cluster ()`, `Storage (\"cluster\",)`,\n  `MinIOTenant (\"cluster\", \"storage\")`, `VLLMService (\"cluster\",)`.\n  Machine-readable, so a composer can order operations.\n- **Volume claims** \u2014 `VolumeClaim` plus `StorageBackend.create_claim`,\n  `resize_claim`, `delete_claim`. Implemented on the capability, not per\n  driver, since a claim names a StorageClass and every implementation\n  produces one. Refuses to shrink, refuses a class without\n  `allowVolumeExpansion`, and waits for `Bound` by default.\n- **A Helm layer** at `multistack/helm/`. `HelmRunner` is synchronous; the\n  async dependency stops behind it, so no driver or example writes\n  `await`. Ships `redact()`, atomic upgrades by default, chart-name\n  resolution with a cached index, and a values check that reports unknown\n  paths rather than refusing them.\n- `HelmRunner.get_release()` \u2014 the same lookup as `status()`, returning\n  `None` instead of raising when there is no such release. From the\n  `helm-manager-sdk` branch (Nikhil Rai, 89869a7), reimplemented on the\n  direct revision lookup rather than a full release listing.\n- **Shared cluster primitives** in `multistack/kube.py`: `require_cluster`,\n  `require_storage_class`, `require_cli`, `run_local`, `kubectl`, `apply`,\n  `wait_for`, `wait_for_job`, `wait_for_phase`, `wait_for_absent`,\n  `node_name_for`.\n- `VLLMService.runtime_class`, needed for GPU serving on RKE2 before CDI \u2014\n  without `runtimeClassName: nvidia` the pod schedules and then finds no\n  GPU.\n- Guards for the things nothing was checking: every example and every\n  ```python doc snippet must parse and its imports must resolve; markdown\n  links and paths named in examples must exist; `SUPPORTED_TYPES`"
   },
   "https://github.com/varrahan/tenstorrent-dra-framework": {
@@ -1140,11 +1213,11 @@
   },
   "https://github.com/casys-utokyo/annotation-driven-cuda-to-tenstorrent": {
     "stars": 0,
-    "updatedAt": "2026-09-21T09:25:48Z"
+    "updatedAt": "2026-12-07T10:52:39Z"
   },
   "https://github.com/Zaneham/Booth": {
-    "stars": 1759,
-    "updatedAt": "2026-11-28T15:24:14Z",
+    "stars": 1760,
+    "updatedAt": "2026-12-08T12:52:08Z",
     "releases": [
       {
         "tagName": "v0.6.1",
@@ -1250,11 +1323,11 @@
         "prerelease": false
       }
     ],
-    "changelog_excerpt": "Booth \u2014 Changelog\n=================\n\n## Booth 0.6.1\n\n### Backends\n\n- `--nvidia-cubin` puts every kernel of a module into the one cubin, so\n  ggml-cuda files with several kernels no longer stop at E600\n  (Zane Hambly, 2026-10-26)\n\n- `--nvidia-cubin` lowers local loads and stores, half and bfloat16\n  conversions, rounding, votes, membar, nanosleep, 16-bit parameters and\n  constant divisors, and sizes each kernel's registers from its own counts\n  (Zane Hambly, 2026-10-26)\n\n- `--nvidia-cubin` holds a register only where its value is live, places join\n  barriers by the blocks a region covers, and lowers wmma load, store and mma\n  to scalar SASS, so topk-moe and lightning-indexer build (Zane Hambly,\n  2026-10-26)\n\n- `--nvidia-cubin` lowers cvta.local and cvta.global, so cumsum and quantize\n  get as far as their vprintf call (Zane Hambly, 2026-10-26)\n\n- `--nvidia-cubin` spills values to the local frame when a kernel needs more\n  registers than SASS has, so mmvq gets past E603 (Zane Hambly, 2026-10-26)\n\n- `--cuda-host` and `--cuda-exe` emit the host half of a CUDA compile, so kath\n  builds a whole program the way nvcc does: the source back out with the device\n  definitions removed, each launch through `__cudaPushCallConfiguration` and a\n  stub calling `cudaLaunchKernel`, the kernels registered from a constructor out\n  of a fatbin carrying both the cubin and the PTX, and the system C++ compiler\n  driven to link it. Clean-room `cuda.h`, `cuda_runtime.h`, `cuda_fp16.h`,\n  `cuda_bf16.h` and `cublas_v2.h` under `runtime/include` (Zane Hambly,\n  2026-10-26)\n\n- `--cuda-host` writes each kernel's stub where the kernel stood and keys a\n  launch on the instantiation rather than its position, so a kernel launched\n  from inside a host template or through a macro reaches the right one, and it\n  spells enum, struct, vector and function template arguments, so ggml-cuda\n  files get through the host pass (Zane Hambly, 2026-10-26)\n\n- `--cuda-host` writes out a variadic template argument pack, spells a function\n  template-id argument rather than the symbol it lowered to, keeps a launch\n  whose callee ends in `>>`, registers up to 4096 kernels and refuses with E622\n  above that instead of falling silent, and `kath cuda` finds Booth's own\n  `runtime/include` from the binary rather than the working directory, so\n  binbcast and cpy get through (Zane Hambly, 2026-10-26)\n- `--cuda-host` carries const on the BIR type itself, so a kernel taking\n  `const float *` registers the instantiation its launch actually names\n  rather than one spelled without the qualifier (Zane Hambly, 2026-10-26)\n\n- `kath cuda -c` compiles one `.cu` to one relocatable object rather than a\n  whole program, with `-fPIC` for a shared library, each object carrying its\n  own fatbin and registration constructor the way nvcc does, so many\n  translation units link into one library (Zane Hambly, 2026-10-26)\n\n- `kath cuda` takes `-Idir` written up against the flag as well as `-I dir`,\n  rather than dropping it and c"
+    "changelog_excerpt": "Booth \u2014 Changelog\n=================\n\n## Unreleased\n\n### Frontend\n\n- `--lang lang/zh-CN.txt` gives diagnostics in Simplified Chinese\n  (Vivianlee77, 2026-12-07)\n\n- #180: `tl.full` now lowers in Triton's tile path, so a kernel that starts\n  its accumulator from `tl.full((M, N), value, dtype=...)` builds instead of\n  stopping at E095\n  (GengYunTien, 2026-12-05)\n\n## Booth 0.6.1\n\n### Backends\n\n- `--nvidia-cubin` puts every kernel of a module into the one cubin, so\n  ggml-cuda files with several kernels no longer stop at E600\n  (Zane Hambly, 2026-10-26)\n\n- `--nvidia-cubin` lowers local loads and stores, half and bfloat16\n  conversions, rounding, votes, membar, nanosleep, 16-bit parameters and\n  constant divisors, and sizes each kernel's registers from its own counts\n  (Zane Hambly, 2026-10-26)\n\n- `--nvidia-cubin` holds a register only where its value is live, places join\n  barriers by the blocks a region covers, and lowers wmma load, store and mma\n  to scalar SASS, so topk-moe and lightning-indexer build (Zane Hambly,\n  2026-10-26)\n\n- `--nvidia-cubin` lowers cvta.local and cvta.global, so cumsum and quantize\n  get as far as their vprintf call (Zane Hambly, 2026-10-26)\n\n- `--nvidia-cubin` spills values to the local frame when a kernel needs more\n  registers than SASS has, so mmvq gets past E603 (Zane Hambly, 2026-10-26)\n\n- `--cuda-host` and `--cuda-exe` emit the host half of a CUDA compile, so kath\n  builds a whole program the way nvcc does: the source back out with the device\n  definitions removed, each launch through `__cudaPushCallConfiguration` and a\n  stub calling `cudaLaunchKernel`, the kernels registered from a constructor out\n  of a fatbin carrying both the cubin and the PTX, and the system C++ compiler\n  driven to link it. Clean-room `cuda.h`, `cuda_runtime.h`, `cuda_fp16.h`,\n  `cuda_bf16.h` and `cublas_v2.h` under `runtime/include` (Zane Hambly,\n  2026-10-26)\n\n- `--cuda-host` writes each kernel's stub where the kernel stood and keys a\n  launch on the instantiation rather than its position, so a kernel launched\n  from inside a host template or through a macro reaches the right one, and it\n  spells enum, struct, vector and function template arguments, so ggml-cuda\n  files get through the host pass (Zane Hambly, 2026-10-26)\n\n- `--cuda-host` writes out a variadic template argument pack, spells a function\n  template-id argument rather than the symbol it lowered to, keeps a launch\n  whose callee ends in `>>`, registers up to 4096 kernels and refuses with E622\n  above that instead of falling silent, and `kath cuda` finds Booth's own\n  `runtime/include` from the binary rather than the working directory, so\n  binbcast and cpy get through (Zane Hambly, 2026-10-26)\n- `--cuda-host` carries const on the BIR type itself, so a kernel taking\n  `const float *` registers the instantiation its launch actually names\n  rather than one spelled without the qualifier (Zane Hambly, 2026-10-26)\n\n- `kath cuda -c` compiles one `.cu` to one relocatable object rather than"
   },
   "https://github.com/pcmoritz/libtt": {
-    "stars": 20,
-    "updatedAt": "2026-12-02T07:45:22Z",
+    "stars": 19,
+    "updatedAt": "2026-12-07T03:29:09Z",
     "releases": [
       {
         "tagName": "v0.2.2",
@@ -1500,8 +1573,8 @@
   },
   "https://github.com/tenstorrent/tt-forge": {
     "stars": 382,
-    "updatedAt": "2026-11-29T12:44:25Z",
-    "starsReported": 22,
+    "updatedAt": "2026-12-09T21:34:48Z",
+    "starsReported": 29,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-forge/main/docs/public/images/tt-sw-overview.png",
     "releases": [
       {
@@ -1549,13 +1622,13 @@
     }
   },
   "https://github.com/swote-git/tt-iree": {
-    "stars": 14,
-    "updatedAt": "2026-11-04T14:28:29Z"
+    "stars": 15,
+    "updatedAt": "2026-12-08T00:27:55Z"
   },
   "https://github.com/tenstorrent/tt-mlir": {
     "stars": 320,
-    "updatedAt": "2026-12-01T20:49:22Z",
-    "starsReported": 32,
+    "updatedAt": "2026-12-08T04:56:59Z",
+    "starsReported": 34,
     "releases": [
       {
         "tagName": "0.9.0.dev20260221",
@@ -1635,8 +1708,8 @@
   },
   "https://github.com/tenstorrent/tt-torch": {
     "stars": 26,
-    "updatedAt": "2026-11-29T20:13:06Z",
-    "starsReported": 8,
+    "updatedAt": "2026-12-05T03:25:28Z",
+    "starsReported": 7,
     "releases": [
       {
         "tagName": "0.5.0.dev20251008",
@@ -1731,8 +1804,8 @@
   },
   "https://github.com/tenstorrent/tt-xla": {
     "stars": 77,
-    "updatedAt": "2026-11-30T07:39:25Z",
-    "starsReported": 14,
+    "updatedAt": "2026-12-05T03:25:29Z",
+    "starsReported": 13,
     "releases": [
       {
         "tagName": "1.5.0.dev20260831000501",
@@ -1779,8 +1852,8 @@
     }
   },
   "https://github.com/zk4x/zyx": {
-    "stars": 74,
-    "updatedAt": "2026-11-11T08:35:35Z",
+    "stars": 75,
+    "updatedAt": "2026-12-10T07:09:21Z",
     "preview_image": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
     "releases": [
       {
@@ -1827,11 +1900,11 @@
   },
   "https://github.com/Knight-Ops/libtt-metal-cxx": {
     "stars": 2,
-    "updatedAt": "2026-11-22T05:41:23Z"
+    "updatedAt": "2026-12-08T00:11:58Z"
   },
   "https://github.com/Syllo/nvtop": {
-    "stars": 11189,
-    "updatedAt": "2026-12-02T15:31:43Z",
+    "stars": 11213,
+    "updatedAt": "2026-12-12T09:15:50Z",
     "preview_image": "https://raw.githubusercontent.com/Syllo/nvtop/master/screenshot/NVTOP_ex1.png",
     "releases": [
       {
@@ -1915,10 +1988,6 @@
     "stars": 0,
     "updatedAt": "2026-08-31T14:16:20Z"
   },
-  "https://github.com/tenstorrent/TenGEMM": {
-    "stars": 0,
-    "updatedAt": "2026-10-27T17:37:16Z"
-  },
   "https://github.com/tsingletaryTT/tensix-viz": {
     "stars": 0,
     "updatedAt": "2026-09-28T20:00:08Z",
@@ -1982,6 +2051,44 @@
     "starsReported": 5,
     "releases": [
       {
+        "tagName": "v1.3.1",
+        "name": "v1.3.1",
+        "publishedAt": "2026-12-05T01:01:10Z",
+        "url": "https://github.com/tenstorrent/tt-cli/releases/tag/v1.3.1",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "tenstorrent-1.3.1-py3-none-any.whl",
+            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.3.1/tenstorrent-1.3.1-py3-none-any.whl",
+            "size": 404364
+          },
+          {
+            "name": "tenstorrent-1.3.1.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.3.1/tenstorrent-1.3.1.tar.gz",
+            "size": 635236
+          }
+        ]
+      },
+      {
+        "tagName": "v1.3.0",
+        "name": "v1.3.0",
+        "publishedAt": "2026-12-04T19:48:10Z",
+        "url": "https://github.com/tenstorrent/tt-cli/releases/tag/v1.3.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "tenstorrent-1.3.0-py3-none-any.whl",
+            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.3.0/tenstorrent-1.3.0-py3-none-any.whl",
+            "size": 403989
+          },
+          {
+            "name": "tenstorrent-1.3.0.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.3.0/tenstorrent-1.3.0.tar.gz",
+            "size": 634639
+          }
+        ]
+      },
+      {
         "tagName": "v1.2.2",
         "name": "v1.2.2",
         "publishedAt": "2026-11-17T02:35:21Z",
@@ -2035,44 +2142,6 @@
             "name": "tenstorrent-1.2.0.tar.gz",
             "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.2.0/tenstorrent-1.2.0.tar.gz",
             "size": 582231
-          }
-        ]
-      },
-      {
-        "tagName": "v1.1.0",
-        "name": "v1.1.0",
-        "publishedAt": "2026-10-08T18:19:10Z",
-        "url": "https://github.com/tenstorrent/tt-cli/releases/tag/v1.1.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "tenstorrent-1.1.0-py3-none-any.whl",
-            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.1.0/tenstorrent-1.1.0-py3-none-any.whl",
-            "size": 370434
-          },
-          {
-            "name": "tenstorrent-1.1.0.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.1.0/tenstorrent-1.1.0.tar.gz",
-            "size": 568303
-          }
-        ]
-      },
-      {
-        "tagName": "v1.0.1",
-        "name": "v1.0.1",
-        "publishedAt": "2026-09-09T17:03:11Z",
-        "url": "https://github.com/tenstorrent/tt-cli/releases/tag/v1.0.1",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "tenstorrent-1.0.1-py3-none-any.whl",
-            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.0.1/tenstorrent-1.0.1-py3-none-any.whl",
-            "size": 214490
-          },
-          {
-            "name": "tenstorrent-1.0.1.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-cli/releases/download/v1.0.1/tenstorrent-1.0.1.tar.gz",
-            "size": 301457
           }
         ]
       }
@@ -2453,6 +2522,48 @@
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/ttnn-visualizer/refs/heads/main/src/assets/tt-logo.svg",
     "releases": [
       {
+        "tagName": "v0.115.2",
+        "name": "v0.115.2",
+        "publishedAt": "2026-12-11T21:18:48Z",
+        "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/tag/v0.115.2",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "ttnn_visualizer-0.115.2-py3-none-any.whl",
+            "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/download/v0.115.2/ttnn_visualizer-0.115.2-py3-none-any.whl",
+            "size": 4051898
+          }
+        ]
+      },
+      {
+        "tagName": "v0.115.1",
+        "name": "v0.115.1",
+        "publishedAt": "2026-12-10T17:31:47Z",
+        "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/tag/v0.115.1",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "ttnn_visualizer-0.115.1-py3-none-any.whl",
+            "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/download/v0.115.1/ttnn_visualizer-0.115.1-py3-none-any.whl",
+            "size": 4044237
+          }
+        ]
+      },
+      {
+        "tagName": "v0.115.0",
+        "name": "v0.115.0",
+        "publishedAt": "2026-12-09T20:35:42Z",
+        "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/tag/v0.115.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "ttnn_visualizer-0.115.0-py3-none-any.whl",
+            "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/download/v0.115.0/ttnn_visualizer-0.115.0-py3-none-any.whl",
+            "size": 4037420
+          }
+        ]
+      },
+      {
         "tagName": "v0.114.0",
         "name": "v0.114.0",
         "publishedAt": "2026-12-02T15:02:00Z",
@@ -2479,48 +2590,6 @@
             "size": 3842328
           }
         ]
-      },
-      {
-        "tagName": "v0.112.0",
-        "name": "v0.112.0",
-        "publishedAt": "2026-11-18T19:47:05Z",
-        "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/tag/v0.112.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "ttnn_visualizer-0.112.0-py3-none-any.whl",
-            "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/download/v0.112.0/ttnn_visualizer-0.112.0-py3-none-any.whl",
-            "size": 3707822
-          }
-        ]
-      },
-      {
-        "tagName": "v0.111.0",
-        "name": "v0.111.0",
-        "publishedAt": "2026-11-13T20:11:56Z",
-        "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/tag/v0.111.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "ttnn_visualizer-0.111.0-py3-none-any.whl",
-            "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/download/v0.111.0/ttnn_visualizer-0.111.0-py3-none-any.whl",
-            "size": 3665202
-          }
-        ]
-      },
-      {
-        "tagName": "v0.110.0",
-        "name": "v0.110.0",
-        "publishedAt": "2026-11-04T19:49:02Z",
-        "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/tag/v0.110.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "ttnn_visualizer-0.110.0-py3-none-any.whl",
-            "url": "https://github.com/tenstorrent/ttnn-visualizer/releases/download/v0.110.0/ttnn_visualizer-0.110.0-py3-none-any.whl",
-            "size": 3607200
-          }
-        ]
       }
     ]
   },
@@ -2536,7 +2605,46 @@
   "https://github.com/Bekhouche/xpustat": {
     "stars": 4,
     "updatedAt": "2026-11-03T20:43:48Z",
+    "preview_image": "https://raw.githubusercontent.com/Bekhouche/xpustat/main/assets/demo.gif",
     "releases": [
+      {
+        "tagName": "v0.7.2",
+        "name": "xpustat 0.7.2",
+        "publishedAt": "2026-12-03T07:19:49Z",
+        "url": "https://github.com/Bekhouche/xpustat/releases/tag/v0.7.2",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "xpustat-0.7.2-py3-none-any.whl",
+            "url": "https://github.com/Bekhouche/xpustat/releases/download/v0.7.2/xpustat-0.7.2-py3-none-any.whl",
+            "size": 146334
+          },
+          {
+            "name": "xpustat-0.7.2.tar.gz",
+            "url": "https://github.com/Bekhouche/xpustat/releases/download/v0.7.2/xpustat-0.7.2.tar.gz",
+            "size": 180400
+          }
+        ]
+      },
+      {
+        "tagName": "v0.7.1",
+        "name": "xpustat 0.7.1",
+        "publishedAt": "2026-12-02T21:09:46Z",
+        "url": "https://github.com/Bekhouche/xpustat/releases/tag/v0.7.1",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "xpustat-0.7.1-py3-none-any.whl",
+            "url": "https://github.com/Bekhouche/xpustat/releases/download/v0.7.1/xpustat-0.7.1-py3-none-any.whl",
+            "size": 139918
+          },
+          {
+            "name": "xpustat-0.7.1.tar.gz",
+            "url": "https://github.com/Bekhouche/xpustat/releases/download/v0.7.1/xpustat-0.7.1.tar.gz",
+            "size": 170650
+          }
+        ]
+      },
       {
         "tagName": "v0.7.0",
         "name": "xpustat 0.7.0",
@@ -2580,20 +2688,6 @@
         "name": "xpustat 0.5.0",
         "publishedAt": "2026-10-27T09:53:13Z",
         "url": "https://github.com/Bekhouche/xpustat/releases/tag/v0.5.0",
-        "prerelease": false
-      },
-      {
-        "tagName": "v0.4.0",
-        "name": "xpustat 0.4.0",
-        "publishedAt": "2026-10-27T08:51:50Z",
-        "url": "https://github.com/Bekhouche/xpustat/releases/tag/v0.4.0",
-        "prerelease": false
-      },
-      {
-        "tagName": "v0.3.0",
-        "name": "xpustat 0.3.0",
-        "publishedAt": "2026-10-23T21:37:42Z",
-        "url": "https://github.com/Bekhouche/xpustat/releases/tag/v0.3.0",
         "prerelease": false
       }
     ]
@@ -2799,8 +2893,8 @@
     "updatedAt": "2026-08-24T23:34:08Z"
   },
   "https://github.com/rothgar/personal-ai-hardware": {
-    "stars": 6,
-    "updatedAt": "2026-11-26T03:33:55Z"
+    "stars": 8,
+    "updatedAt": "2026-12-09T20:28:59Z"
   },
   "https://github.com/OrangeTangy/tensix-field-guide": {
     "stars": 1,
@@ -2808,8 +2902,8 @@
   },
   "https://github.com/tenstorrent/tt-low-level-documentation": {
     "stars": 6,
-    "updatedAt": "2026-11-09T03:53:24Z",
-    "starsReported": 2
+    "updatedAt": "2026-12-04T02:09:59Z",
+    "starsReported": 3
   },
   "https://github.com/JushBJJ/TT-Metal-Mini-Template": {
     "stars": 7,
@@ -2829,8 +2923,8 @@
   },
   "https://github.com/tenstorrent/tt-vscode-toolkit": {
     "stars": 12,
-    "updatedAt": "2026-11-29T20:12:44Z",
-    "starsReported": 2,
+    "updatedAt": "2026-12-05T03:25:31Z",
+    "starsReported": 1,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-vscode-toolkit/main/assets/img/screenshot.png",
     "releases": [
       {
@@ -2876,6 +2970,13 @@
     "updatedAt": "2026-11-27T14:06:54Z",
     "releases": [
       {
+        "tagName": "hcq3-v1",
+        "name": "hcq3-v1: firmware for tinygrad's TT device",
+        "publishedAt": "2026-12-05T19:32:38Z",
+        "url": "https://github.com/boopdotpng/blackhole-py/releases/tag/hcq3-v1",
+        "prerelease": false
+      },
+      {
         "tagName": "hcq2-v1",
         "name": "Blackhole HCQ2 firmware v1",
         "publishedAt": "2026-11-28T01:36:30Z",
@@ -2893,9 +2994,16 @@
   },
   "https://github.com/tenstorrent/luwen": {
     "stars": 35,
-    "updatedAt": "2026-11-19T16:14:29Z",
-    "starsReported": 3,
+    "updatedAt": "2026-12-07T16:58:07Z",
+    "starsReported": 2,
     "releases": [
+      {
+        "tagName": "bh-mod-v2.5.0",
+        "name": "bh-mod-v2.5.0",
+        "publishedAt": "2026-12-02T22:00:56Z",
+        "url": "https://github.com/tenstorrent/luwen/releases/tag/bh-mod-v2.5.0",
+        "prerelease": false
+      },
       {
         "tagName": "bh-mod-v2.4.1",
         "name": "bh-mod-v2.4.1",
@@ -2922,13 +3030,6 @@
         "name": "v0.10.0",
         "publishedAt": "2026-10-02T16:04:44Z",
         "url": "https://github.com/tenstorrent/luwen/releases/tag/v0.10.0",
-        "prerelease": false
-      },
-      {
-        "tagName": "bh-mod-v2.2.0",
-        "name": "bh-mod-v2.2.0",
-        "publishedAt": "2026-08-31T20:12:51Z",
-        "url": "https://github.com/tenstorrent/luwen/releases/tag/bh-mod-v2.2.0",
         "prerelease": false
       }
     ]
@@ -3269,9 +3370,28 @@
   },
   "https://github.com/tenstorrent/tt-kmd": {
     "stars": 75,
-    "updatedAt": "2026-11-24T02:49:07Z",
-    "starsReported": 9,
+    "updatedAt": "2026-12-05T13:42:19Z",
+    "starsReported": 12,
     "releases": [
+      {
+        "tagName": "ttkmd-2.13.0",
+        "name": "ttkmd-2.13.0",
+        "publishedAt": "2026-12-10T21:58:27Z",
+        "url": "https://github.com/tenstorrent/tt-kmd/releases/tag/ttkmd-2.13.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "tenstorrent-dkms-2.13.0-1.noarch.rpm",
+            "url": "https://github.com/tenstorrent/tt-kmd/releases/download/ttkmd-2.13.0/tenstorrent-dkms-2.13.0-1.noarch.rpm",
+            "size": 90511
+          },
+          {
+            "name": "tenstorrent-dkms_2.13.0_all.deb",
+            "url": "https://github.com/tenstorrent/tt-kmd/releases/download/ttkmd-2.13.0/tenstorrent-dkms_2.13.0_all.deb",
+            "size": 76514
+          }
+        ]
+      },
       {
         "tagName": "ttkmd-2.13.0-rc1",
         "name": "ttkmd-2.13.0-rc1",
@@ -3347,25 +3467,6 @@
             "size": 69226
           }
         ]
-      },
-      {
-        "tagName": "ttkmd-2.11.0-rc1",
-        "name": "ttkmd-2.11.0-rc1",
-        "publishedAt": "2026-08-11T16:26:19Z",
-        "url": "https://github.com/tenstorrent/tt-kmd/releases/tag/ttkmd-2.11.0-rc1",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "tenstorrent-dkms-2.11.0.rc1-1.noarch.rpm",
-            "url": "https://github.com/tenstorrent/tt-kmd/releases/download/ttkmd-2.11.0-rc1/tenstorrent-dkms-2.11.0.rc1-1.noarch.rpm",
-            "size": 96901
-          },
-          {
-            "name": "tenstorrent-dkms_2.11.0.rc1_all.deb",
-            "url": "https://github.com/tenstorrent/tt-kmd/releases/download/ttkmd-2.11.0-rc1/tenstorrent-dkms_2.11.0.rc1_all.deb",
-            "size": 69236
-          }
-        ]
       }
     ]
   },
@@ -3380,10 +3481,24 @@
   },
   "https://github.com/tenstorrent/tt-smi": {
     "stars": 68,
-    "updatedAt": "2026-12-02T11:00:20Z",
-    "starsReported": 14,
+    "updatedAt": "2026-12-08T16:47:18Z",
+    "starsReported": 15,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-smi/main/images/tt_smi.png",
     "releases": [
+      {
+        "tagName": "v6.8.2",
+        "name": "v6.8.2",
+        "publishedAt": "2026-12-08T19:16:33Z",
+        "url": "https://github.com/tenstorrent/tt-smi/releases/tag/v6.8.2",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "tt_smi-6.8.2-py3-none-any.whl",
+            "url": "https://github.com/tenstorrent/tt-smi/releases/download/v6.8.2/tt_smi-6.8.2-py3-none-any.whl",
+            "size": 69753
+          }
+        ]
+      },
       {
         "tagName": "v6.8.1",
         "name": "v6.8.1",
@@ -3439,30 +3554,45 @@
             "size": 66896
           }
         ]
-      },
-      {
-        "tagName": "v6.5.0",
-        "name": "v6.5.0",
-        "publishedAt": "2026-09-09T18:57:32Z",
-        "url": "https://github.com/tenstorrent/tt-smi/releases/tag/v6.5.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "tt_smi-6.5.0-py3-none-any.whl",
-            "url": "https://github.com/tenstorrent/tt-smi/releases/download/v6.5.0/tt_smi-6.5.0-py3-none-any.whl",
-            "size": 66893
-          }
-        ]
       }
     ],
     "changelog_excerpt": "# Changelog\n\nAll notable changes to this project will be documented in this file.\n\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),\nand this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\n## 3.0.26 - 29/07/25\n- Added single tray galaxy reset option\n- Bumped luwen from 0.7.5 -> 0.7.10\n  - Chip detect now doesn't wait for eth to train for the 6U galaxy's, allowing multi tray resets to happen independently\n- Updated readme with the new reset option\n\n## 3.0.25 - 29/07/25\n- Added packaging\n\n## 3.0.24 - 04/07/25\n- Now users have 2 galay reset modes available\n  - glx_reset: resets the galaxy, informs users if there has been an eth failure\n  - glx_reset_auto: resets the galaxy upto 3 times if eth failures are detected\n\n## 3.0.23 - 03/07/25\n- Bumped luwen 0.7.3 -> 0.7.5 to fix cargo lock compatibilty issue\n\n## 3.0.22 - 02/07/25\n- Bumped tt-tools-common 1.4.16 -> 1.4.17\n- Bumped luwen 0.7.2 -> 0.7.3\n- Bumped smi 3.0.21 -> 3.0.22\n\n## 3.0.21 - 26/06/25\n\n- Added option to not re-init chips after reset\n- Updated galaxy 6u reset option from --ubb_reset to -glx_reset\n- Removed the a3 arc message before doing a 6u reset, meaning we can reset even when chips are not pcie accessible\n- Added eth link check and return failure if any of the eth links have a LINK_INACTIVE_FAIL_DUMMY_PACKET failure\n\n## 3.0.20 - 04/06/25\n\n- Chore - bumped tt-tools-common version to fix driver version check for compatability with tt-kmd 2.0.0\n\n## 3.0.19 - 30/04/25\n\n- Fixed an issue preventing the telemetry thread from being dispatched when the user clicked tab 2\n\n## 3.0.18 - 22/05/25\n\n- Added BH and WH UBB board type support\n- Removed the dependency on tt-tools-common for this info\n\n## 3.0.17 - 13/05/25\n\n- Added proper telemetry heartbeat checks for Grayskull\n\n## 3.0.16 - 12/05/25\n\n- Used new ResetTypes from tools-common to simplify reset code\n- Added a heartbeat spinner to the telemetry pane. We expect this spinner to update about twice per second. If the spinner is not moving, this indicates new telemetry is not being fetched.\n\n## 3.0.15 - 24/04/25\n\n- Patch for the ubb_reset to just discover local only post reset. Looks like eth port status 2 has been re-used to mean connected and pyluwen waits for it to clear, leading to eth timeout.\n\n## 3.0.14 - 21/04/25\n\n- Added wh ubb reset via command line `tt-smi --ubb_reset`. Intention is that this command line option will be removed and integrated into `tt-smi -r` after we update board detection with the correct external naming.\n- Removed some unused imports and code - no functional changes\n\n## 3.0.13 - 21/03/25\n\n- Removed get\\_sw\\_versions\n\n## 3.0.12 - 21/03/25\n\n- Chore - bumped luwen version to include eth fw version check fix\n\n## 3.0.11 - 13/03/25\n\n- Chore - bumped luwen version to include enable chips with external connections but no routing\n\n## 3.0.10 - 10/03/25\n\n- Chore - bumped luwen version to include protoc lib detection check\n\n## 3.0.9 - 07/03/25\n\n- Chore - bumped luwen v"
   },
   "https://github.com/tenstorrent/tt-system-firmware": {
     "stars": 46,
-    "updatedAt": "2026-11-24T12:10:11Z",
-    "starsReported": 14,
+    "updatedAt": "2026-12-03T13:13:02Z",
+    "starsReported": 15,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-system-firmware/main/doc/images/shell.gif",
     "releases": [
+      {
+        "tagName": "v19.17.2-rc1",
+        "name": "v19.17.2-rc1",
+        "publishedAt": "2026-12-04T21:56:38Z",
+        "url": "https://github.com/tenstorrent/tt-system-firmware/releases/tag/v19.17.2-rc1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "fw-pack-v19.17.2-rc1-recovery.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.2-rc1/fw-pack-v19.17.2-rc1-recovery.tar.gz",
+            "size": 7733970
+          },
+          {
+            "name": "manufacturing-artifacts-v19.17.2-rc1.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.2-rc1/manufacturing-artifacts-v19.17.2-rc1.tar.gz",
+            "size": 891269
+          },
+          {
+            "name": "tt-firmware_19.17.2-rc1-ubuntu.1_all.deb",
+            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.2-rc1/tt-firmware_19.17.2-rc1-ubuntu.1_all.deb",
+            "size": 5635484
+          },
+          {
+            "name": "tt-system-firmware-v19.17.2-rc1.zip",
+            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.2-rc1/tt-system-firmware-v19.17.2-rc1.zip",
+            "size": 111134171
+          }
+        ]
+      },
       {
         "tagName": "v19.16.1",
         "name": "v19.16.1",
@@ -3576,35 +3706,6 @@
             "name": "tt-system-firmware-v19.17.1-rc1.zip",
             "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.1-rc1/tt-system-firmware-v19.17.1-rc1.zip",
             "size": 111027368
-          }
-        ]
-      },
-      {
-        "tagName": "v19.17.0",
-        "name": "v19.17.0",
-        "publishedAt": "2026-10-26T15:56:34Z",
-        "url": "https://github.com/tenstorrent/tt-system-firmware/releases/tag/v19.17.0",
-        "prerelease": false,
-        "assets": [
-          {
-            "name": "fw-pack-v19.17.0-recovery.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.0/fw-pack-v19.17.0-recovery.tar.gz",
-            "size": 7739163
-          },
-          {
-            "name": "manufacturing-artifacts-v19.17.0.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.0/manufacturing-artifacts-v19.17.0.tar.gz",
-            "size": 890155
-          },
-          {
-            "name": "tt-firmware_19.17.0-ubuntu.1_all.deb",
-            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.0/tt-firmware_19.17.0-ubuntu.1_all.deb",
-            "size": 5602470
-          },
-          {
-            "name": "tt-system-firmware-v19.17.0.zip",
-            "url": "https://github.com/tenstorrent/tt-system-firmware/releases/download/v19.17.0/tt-system-firmware-v19.17.0.zip",
-            "size": 111010526
           }
         ]
       }
@@ -3862,8 +3963,8 @@
   },
   "https://github.com/tenstorrent/tt-toplike": {
     "stars": 16,
-    "updatedAt": "2026-11-29T07:34:09Z",
-    "starsReported": 3,
+    "updatedAt": "2026-12-05T03:27:31Z",
+    "starsReported": 2,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-toplike/main/assets/tt-toplike-arcade.gif",
     "releases": [
       {
@@ -4220,9 +4321,98 @@
   },
   "https://github.com/tenstorrent/tt-umd": {
     "stars": 51,
-    "updatedAt": "2026-11-29T07:38:59Z",
+    "updatedAt": "2026-12-12T01:19:08Z",
     "starsReported": 11,
     "releases": [
+      {
+        "tagName": "v0.9.18",
+        "name": "Release v0.9.18",
+        "publishedAt": "2026-12-09T15:39:19Z",
+        "url": "https://github.com/tenstorrent/tt-umd/releases/tag/v0.9.18",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "tt_umd-0.9.18-cp310-cp310-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp310-cp310-manylinux_2_28_aarch64.whl",
+            "size": 2561798
+          },
+          {
+            "name": "tt_umd-0.9.18-cp310-cp310-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp310-cp310-manylinux_2_28_x86_64.whl",
+            "size": 2899847
+          },
+          {
+            "name": "tt_umd-0.9.18-cp311-cp311-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp311-cp311-manylinux_2_28_aarch64.whl",
+            "size": 2561759
+          },
+          {
+            "name": "tt_umd-0.9.18-cp311-cp311-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp311-cp311-manylinux_2_28_x86_64.whl",
+            "size": 2900187
+          },
+          {
+            "name": "tt_umd-0.9.18-cp312-cp312-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp312-cp312-manylinux_2_28_aarch64.whl",
+            "size": 2561783
+          },
+          {
+            "name": "tt_umd-0.9.18-cp312-cp312-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp312-cp312-manylinux_2_28_x86_64.whl",
+            "size": 2899527
+          },
+          {
+            "name": "tt_umd-0.9.18-cp313-cp313-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp313-cp313-manylinux_2_28_aarch64.whl",
+            "size": 2561740
+          },
+          {
+            "name": "tt_umd-0.9.18-cp313-cp313-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp313-cp313-manylinux_2_28_x86_64.whl",
+            "size": 2899601
+          },
+          {
+            "name": "tt_umd-0.9.18-cp39-cp39-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp39-cp39-manylinux_2_28_aarch64.whl",
+            "size": 2562289
+          },
+          {
+            "name": "tt_umd-0.9.18-cp39-cp39-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-cp39-cp39-manylinux_2_28_x86_64.whl",
+            "size": 2900255
+          },
+          {
+            "name": "tt_umd-0.9.18-Linux-umd-dev.deb",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-Linux-umd-dev.deb",
+            "size": 171168
+          },
+          {
+            "name": "tt_umd-0.9.18-Linux-umd-dev.rpm",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-Linux-umd-dev.rpm",
+            "size": 161616
+          },
+          {
+            "name": "tt_umd-0.9.18-Linux-umd-python.deb",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-Linux-umd-python.deb",
+            "size": 236556
+          },
+          {
+            "name": "tt_umd-0.9.18-Linux-umd-python.rpm",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-Linux-umd-python.rpm",
+            "size": 215904
+          },
+          {
+            "name": "tt_umd-0.9.18-Linux-umd-runtime.deb",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-Linux-umd-runtime.deb",
+            "size": 1302904
+          },
+          {
+            "name": "tt_umd-0.9.18-Linux-umd-runtime.rpm",
+            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.18/tt_umd-0.9.18-Linux-umd-runtime.rpm",
+            "size": 1011333
+          }
+        ]
+      },
       {
         "tagName": "v0.9.17",
         "name": "Release v0.9.17",
@@ -4578,103 +4768,14 @@
             "size": 964785
           }
         ]
-      },
-      {
-        "tagName": "v0.9.12",
-        "name": "Release v0.9.12",
-        "publishedAt": "2026-09-28T11:29:33Z",
-        "url": "https://github.com/tenstorrent/tt-umd/releases/tag/v0.9.12",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "tt_umd-0.9.12-cp310-cp310-manylinux_2_28_aarch64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp310-cp310-manylinux_2_28_aarch64.whl",
-            "size": 2324610
-          },
-          {
-            "name": "tt_umd-0.9.12-cp310-cp310-manylinux_2_28_x86_64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp310-cp310-manylinux_2_28_x86_64.whl",
-            "size": 2622903
-          },
-          {
-            "name": "tt_umd-0.9.12-cp311-cp311-manylinux_2_28_aarch64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp311-cp311-manylinux_2_28_aarch64.whl",
-            "size": 2325250
-          },
-          {
-            "name": "tt_umd-0.9.12-cp311-cp311-manylinux_2_28_x86_64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp311-cp311-manylinux_2_28_x86_64.whl",
-            "size": 2623214
-          },
-          {
-            "name": "tt_umd-0.9.12-cp312-cp312-manylinux_2_28_aarch64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp312-cp312-manylinux_2_28_aarch64.whl",
-            "size": 2325168
-          },
-          {
-            "name": "tt_umd-0.9.12-cp312-cp312-manylinux_2_28_x86_64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp312-cp312-manylinux_2_28_x86_64.whl",
-            "size": 2623074
-          },
-          {
-            "name": "tt_umd-0.9.12-cp313-cp313-manylinux_2_28_aarch64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp313-cp313-manylinux_2_28_aarch64.whl",
-            "size": 2324736
-          },
-          {
-            "name": "tt_umd-0.9.12-cp313-cp313-manylinux_2_28_x86_64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp313-cp313-manylinux_2_28_x86_64.whl",
-            "size": 2623018
-          },
-          {
-            "name": "tt_umd-0.9.12-cp39-cp39-manylinux_2_28_aarch64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp39-cp39-manylinux_2_28_aarch64.whl",
-            "size": 2325400
-          },
-          {
-            "name": "tt_umd-0.9.12-cp39-cp39-manylinux_2_28_x86_64.whl",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-cp39-cp39-manylinux_2_28_x86_64.whl",
-            "size": 2623310
-          },
-          {
-            "name": "tt_umd-0.9.12-Linux-umd-dev.deb",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-Linux-umd-dev.deb",
-            "size": 142488
-          },
-          {
-            "name": "tt_umd-0.9.12-Linux-umd-dev.rpm",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-Linux-umd-dev.rpm",
-            "size": 136684
-          },
-          {
-            "name": "tt_umd-0.9.12-Linux-umd-python.deb",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-Linux-umd-python.deb",
-            "size": 229950
-          },
-          {
-            "name": "tt_umd-0.9.12-Linux-umd-python.rpm",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-Linux-umd-python.rpm",
-            "size": 212294
-          },
-          {
-            "name": "tt_umd-0.9.12-Linux-umd-runtime.deb",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-Linux-umd-runtime.deb",
-            "size": 1232456
-          },
-          {
-            "name": "tt_umd-0.9.12-Linux-umd-runtime.rpm",
-            "url": "https://github.com/tenstorrent/tt-umd/releases/download/v0.9.12/tt_umd-0.9.12-Linux-umd-runtime.rpm",
-            "size": 963992
-          }
-        ]
       }
     ],
     "changelog_excerpt": "# Changelog\n\n## [0.9.13] - 2026-10-02\n\n### Changed\n\nRTL simulator IP partitioning: one simulator run serving several chips via ip_layout.yaml.\nRiscReset component interface.\nHost memory channels set automatically based on topology.\nIPMI reset improvements.\n\n## [0.9.12] - 2026-09-28\n\n### Changed\n\nSimulator topology discovered through the silicon path.\nIoOrdering parameter on Cluster read and write.\nQuasar ATT address map.\nSimulation servers whose host is gone are no longer reported.\n\n## [0.9.11] - 2026-09-21\n\n### Changed\n\nTLBManager removed in favor of IoWindow; per-arch silicon TTDevice subclasses deleted.\nRuntime telemetry and clock queries served by DeviceFirmware.\nOptional cluster_id in the cluster descriptor.\nLatest supported CMFW raised to 19.14.\n\n## [0.9.10] - 2026-09-09\n\n### Changed\n\nBase API alignment: TTDeviceModel, DeviceFirmware, DmaInterface, IoWindow, MutexInterface, SystemMemoryAllocator.\nSysmemBuffer ownership and host copy APIs; dma-buf export for RDMA.\nLocks backed by KMD resource locks; tt-kmd-lib extracted.\nStateless NOC across TTDevice and SocDescriptor; xy_pair overloads removed.\nShared simulation server (sim_server) with client/host mode over sockets.\n\n## [0.9.9] - 2026-07-09\n\n### Changed\n\nBlackhole runtime telemetry buffer accessors.\nPrecise ETH_LIVE_STATUS based APIs and Blackhole harvesting utility.\nTTSim cluster descriptor discovered from simulator directory.\n\n## [0.9.8] - 2026-07-01\n\n### Changed\n\nPer-op MMIO timeout for TLB-mapped device access.\nset_power_state renamed to set_clock_state in TTDevice.\nSimulation client mode over SimulationClient.\n\n## [0.9.7] - 2026-06-26\n\n### Changed\n\nDevice health errors returned from TopologyDiscovery.\nDedicated EthernetBroadcast and noc_multicast for remote chips.\nDeviceTimeoutError exception type.\nDRAM retrain on BIST failure.\n\n## [0.9.6] - 2026-06-03\n\n### Changed\n\nARM (aarch64) builds and fixes.\nTTSimChip and RtlSimulationChip merged into SimulationChip, with multichip support.\nTensixSoftResetOptions removed.\nWarm reset with remote IO failure recovery.\n\n## [0.9.5] - 2026-05-12\n\n### Changed\n\nHardware hang detection for NOC and PCIe.\nTracy profiler integration with instrumentation across TLB, PCIe and sysmem paths.\nDeviceProtocol ported to TTDevice, including DMA migration.\nSocDescriptor split into static (SocArchDescriptor) and runtime parts.\nLITERAL coordinate system in CoreCoord.\nMulticast to all TENSIX cores.\nSMN support.\nSWEmuleChip software emulation chip and Quasar simulation support (incl. 4GB TLB).\nUnified UmdException/UMD_ASSERT/UMD_THROW error handling across the codebase.\n\n## [0.9.4] - 2026-03-18\n\n### Changed\n\nTopologyDiscoveryOptions refactoring.\nTopologyDiscoveryOption to retrain ETH links on 6u.\nTLBs for TTsim.\nDRAM retrain support.\nDeviceProtocol changes.\nSimulator in TTDevice changes.\nETH heartbeat check.\n\n## [0.9.3] - 2026-02-24\n\n### Changed\n\nSigbus safe read write API.\nRemove 4U related code.\nImplement BH SPI as well, so full SPI support.\nP150 expects harvested core"
   },
   "https://github.com/tenstorrent-riscv-software/wallabmc": {
     "stars": 55,
-    "updatedAt": "2026-12-01T23:15:29Z",
-    "starsReported": 6,
+    "updatedAt": "2026-12-10T05:51:38Z",
+    "starsReported": 7,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent-riscv-software/wallabmc/main/img/web-ui-thumbnail.png"
   },
   "https://github.com/0xalkinun/baretile": {
@@ -4729,7 +4830,7 @@
   },
   "https://github.com/Knight-Ops/metalium-rs": {
     "stars": 4,
-    "updatedAt": "2026-11-25T16:45:37Z"
+    "updatedAt": "2026-12-07T01:13:41Z"
   },
   "https://github.com/tenstorrent/sfpi": {
     "stars": 16,
@@ -4737,116 +4838,140 @@
     "starsReported": 3,
     "releases": [
       {
-        "tagName": "8.4.0-backport",
-        "name": "8.4.0-backport",
-        "publishedAt": "2026-12-01T20:17:04Z",
-        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.4.0-backport",
+        "tagName": "8.6.0-ready",
+        "name": "8.6.0-ready",
+        "publishedAt": "2026-12-11T18:29:11Z",
+        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.6.0-ready",
         "prerelease": false,
         "assets": [
           {
-            "name": "sfpi_8.4.0-backport_x86_64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.4.0-backport/sfpi_8.4.0-backport_x86_64_debian.deb",
-            "size": 148188672
+            "name": "sfpi_8.6.0-ready_x86_64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-ready/sfpi_8.6.0-ready_x86_64_debian.deb",
+            "size": 148149894
           },
           {
-            "name": "sfpi_8.4.0-backport_x86_64_fedora.rpm",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.4.0-backport/sfpi_8.4.0-backport_x86_64_fedora.rpm",
-            "size": 147479075
+            "name": "sfpi_8.6.0-ready_x86_64_fedora.rpm",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-ready/sfpi_8.6.0-ready_x86_64_fedora.rpm",
+            "size": 147444952
           }
         ]
       },
       {
-        "tagName": "8.4.0",
-        "name": "Compiler Update",
-        "publishedAt": "2026-12-01T16:47:21Z",
-        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.4.0",
+        "tagName": "8.6.0-combiner-14598",
+        "name": "8.6.0-combiner-14598",
+        "publishedAt": "2026-12-10T22:49:40Z",
+        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.6.0-combiner-14598",
         "prerelease": false,
         "assets": [
           {
-            "name": "sfpi_8.4.0_aarch64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.4.0/sfpi_8.4.0_aarch64_debian.deb",
-            "size": 143002480
+            "name": "sfpi_8.6.0-combiner-14598_x86_64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-combiner-14598/sfpi_8.6.0-combiner-14598_x86_64_debian.deb",
+            "size": 148155126
           },
           {
-            "name": "sfpi_8.4.0_x86_64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.4.0/sfpi_8.4.0_x86_64_debian.deb",
-            "size": 148174256
-          },
-          {
-            "name": "sfpi_8.4.0_x86_64_fedora.rpm",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.4.0/sfpi_8.4.0_x86_64_fedora.rpm",
-            "size": 147469870
+            "name": "sfpi_8.6.0-combiner-14598_x86_64_fedora.rpm",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-combiner-14598/sfpi_8.6.0-combiner-14598_x86_64_fedora.rpm",
+            "size": 147453569
           }
         ]
       },
       {
-        "tagName": "8.3.0-replay-fixes",
-        "name": "8.3.0-replay-fixes",
-        "publishedAt": "2026-11-25T17:55:50Z",
-        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.3.0-replay-fixes",
+        "tagName": "8.6.0-precondition-14598",
+        "name": "8.6.0-precondition-14598",
+        "publishedAt": "2026-12-10T22:48:37Z",
+        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.6.0-precondition-14598",
         "prerelease": false,
         "assets": [
           {
-            "name": "sfpi_8.3.0-replay-fixes_x86_64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.3.0-replay-fixes/sfpi_8.3.0-replay-fixes_x86_64_debian.deb",
-            "size": 148188376
+            "name": "sfpi_8.6.0-precondition-14598_x86_64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-precondition-14598/sfpi_8.6.0-precondition-14598_x86_64_debian.deb",
+            "size": 148148612
           },
           {
-            "name": "sfpi_8.3.0-replay-fixes_x86_64_fedora.rpm",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.3.0-replay-fixes/sfpi_8.3.0-replay-fixes_x86_64_fedora.rpm",
-            "size": 147486554
+            "name": "sfpi_8.6.0-precondition-14598_x86_64_fedora.rpm",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-precondition-14598/sfpi_8.6.0-precondition-14598_x86_64_fedora.rpm",
+            "size": 147456960
           }
         ]
       },
       {
-        "tagName": "8.3.0",
-        "name": "Toolchain Update",
-        "publishedAt": "2026-11-24T19:10:16Z",
-        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.3.0",
+        "tagName": "8.6.0-ttinsn-split",
+        "name": "8.6.0-ttinsn-split",
+        "publishedAt": "2026-12-10T22:47:36Z",
+        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.6.0-ttinsn-split",
         "prerelease": false,
         "assets": [
           {
-            "name": "sfpi_8.3.0_aarch64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.3.0/sfpi_8.3.0_aarch64_debian.deb",
-            "size": 142990718
+            "name": "sfpi_8.6.0-ttinsn-split_x86_64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-ttinsn-split/sfpi_8.6.0-ttinsn-split_x86_64_debian.deb",
+            "size": 148169494
           },
           {
-            "name": "sfpi_8.3.0_x86_64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.3.0/sfpi_8.3.0_x86_64_debian.deb",
-            "size": 148167924
-          },
-          {
-            "name": "sfpi_8.3.0_x86_64_fedora.rpm",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.3.0/sfpi_8.3.0_x86_64_fedora.rpm",
-            "size": 147466919
+            "name": "sfpi_8.6.0-ttinsn-split_x86_64_fedora.rpm",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0-ttinsn-split/sfpi_8.6.0-ttinsn-split_x86_64_fedora.rpm",
+            "size": 147458854
           }
         ]
       },
       {
-        "tagName": "8.2.0",
-        "name": "Compiler Update",
-        "publishedAt": "2026-11-23T17:38:02Z",
-        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.2.0",
-        "prerelease": false,
+        "tagName": "8.6.0",
+        "name": "Compiler update",
+        "publishedAt": "2026-12-10T20:04:13Z",
+        "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.6.0",
+        "prerelease": true,
         "assets": [
           {
-            "name": "sfpi_8.2.0_aarch64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.2.0/sfpi_8.2.0_aarch64_debian.deb",
-            "size": 143018918
+            "name": "sfpi_8.6.0_aarch64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0/sfpi_8.6.0_aarch64_debian.deb",
+            "size": 142980478
           },
           {
-            "name": "sfpi_8.2.0_x86_64_debian.deb",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.2.0/sfpi_8.2.0_x86_64_debian.deb",
-            "size": 148205830
+            "name": "sfpi_8.6.0_riscv64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0/sfpi_8.6.0_riscv64_debian.deb",
+            "size": 133665082
           },
           {
-            "name": "sfpi_8.2.0_x86_64_fedora.rpm",
-            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.2.0/sfpi_8.2.0_x86_64_fedora.rpm",
-            "size": 147506033
+            "name": "sfpi_8.6.0_x86_64_debian.deb",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0/sfpi_8.6.0_x86_64_debian.deb",
+            "size": 148149152
+          },
+          {
+            "name": "sfpi_8.6.0_x86_64_fedora.rpm",
+            "url": "https://github.com/tenstorrent/sfpi/releases/download/8.6.0/sfpi_8.6.0_x86_64_fedora.rpm",
+            "size": 147446091
           }
         ]
       }
-    ]
+    ],
+    "latestStableRelease": {
+      "tagName": "8.5.0",
+      "name": "Compiler Update",
+      "publishedAt": "2026-12-04T15:35:57Z",
+      "url": "https://github.com/tenstorrent/sfpi/releases/tag/8.5.0",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "sfpi_8.5.0_aarch64_debian.deb",
+          "url": "https://github.com/tenstorrent/sfpi/releases/download/8.5.0/sfpi_8.5.0_aarch64_debian.deb",
+          "size": 142978432
+        },
+        {
+          "name": "sfpi_8.5.0_riscv64_debian.deb",
+          "url": "https://github.com/tenstorrent/sfpi/releases/download/8.5.0/sfpi_8.5.0_riscv64_debian.deb",
+          "size": 133664926
+        },
+        {
+          "name": "sfpi_8.5.0_x86_64_debian.deb",
+          "url": "https://github.com/tenstorrent/sfpi/releases/download/8.5.0/sfpi_8.5.0_x86_64_debian.deb",
+          "size": 148149282
+        },
+        {
+          "name": "sfpi_8.5.0_x86_64_fedora.rpm",
+          "url": "https://github.com/tenstorrent/sfpi/releases/download/8.5.0/sfpi_8.5.0_x86_64_fedora.rpm",
+          "size": 147447109
+        }
+      ]
+    }
   },
   "https://github.com/tanaymihani/tensixfuse": {
     "stars": 1,
@@ -4875,594 +5000,594 @@
   },
   "https://github.com/tenstorrent/tt-lang": {
     "stars": 68,
-    "updatedAt": "2026-12-01T00:51:03Z",
-    "starsReported": 16,
+    "updatedAt": "2026-12-09T20:41:36Z",
+    "starsReported": 19,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-lang/main/docs/public/images/ecosystem-diagram.png",
     "changelog_excerpt": "# Changelog\n\nAll notable changes to TT-Lang will be documented in this file.\n\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),\nand this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\n## Version 1.1.1\n\n### Compiler\n\n- Fix for live-interval boundary computation (issue [#536](../../issues/536))\n- Fix for all-zero results in FP32 reductions (issue # [#533](../../issues/533))\n- Fix for inferred `pop` and `push` (issues [#536](../../issues/536), [#554](../../issues/554))\n- Fix for write pointer tracking on pipe sender accross iterations (issue [#578](../../issues/578))\n- Fix to report data type mismatch error\n- Fix to report DFB over allocation error (issue [#511](../../issues/511))\n- Support for pipenet predicates `is_src`, `is_dst` and `is_active` (issue [#541](../../issues/541))\n- Support for `ttl.math.typecast`\n\n### Simulator\n\n- Support for inferred `pop`, `push` and `copy`'s transfer handle `wait`\n- Support for pipenet predicates `is_src`, `is_dst` and `is_active`\n- Support `all_gather`\n- Support `bfloat8_b`\n- Improved/actionable error messages\n- Improved performance by simulating math in FP32\n\n### Infrastructure\n\n- TT-Lang installable with `pip install tt-lang` for full installation and `pip install tt-lang-sim` for simulator only\n- [Matmul benchmarks](benchmarks/matmul/README.md)\n\n## Version 1.0.0\n\n### Compiler\n\n- Support `+=` syntax in conjunction with dot product (`@`) lowered to packer L1 accumulation\n- Support implicit temporary compute-kernel-local DFBs\n- Support `ttl.Pipenet`\n- Support implicit `ttl.Block.push` and `ttl.Block.pop`\n- Support implicit `ttl.Transfer.wait`\n- Support for `expm1`, `exp2`, `ceil`, `sign`, `gelu`, `silu`, `hardsigmoid`, `square`, `softsign`, `signbit`, `frac`, `trunc` in `ttl.math`\n\n### Simulator\n\n- Support for `ttl.GroupTransfer`\n- SPMD and mesh device simulation support\n- Support for `ttnn.all_reduce` CCLs\n- Use tracing to report statistics with `tt-lang-sim-stats`\n- Remote L1 reads/writes statistics\n\n### Examples and documentation\n- Matmul tutorial\n\n## Version 0.1.8\n\n### Compiler\n\n- Support for dot product operator (`@`) with lowering to [`ckernel::matmul_block`](https://docs.tenstorrent.com/tt-metal/v0.55.0/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_block.html)\n- Support for fusing matmul and certain elementwise operations\n- Support lowering to `pack_tile_block`\n- Support for `ttl.math.fill`, `ttl.math.reduce_sum`, `ttl.math.reduce_max`, and `ttl.math.transpose`\n- Support for arbitrary sub-blocking including dot product K-dimension to allow maximizing L1 usage and reuse\n- Support for `sin`, `cos`, `tan`, `asin`, `acos`, `atan` in `ttl.math`\n- Support for L1 sharded tensors\n- Support for tensors with BF8 data type\n- SPMD support (`ttnn.open_mesh_device`)\n\n### Simulator\n\n- Track L1 space and number of DFBs usage and warn when exceeded\n- Support for tensors with row-major layout\n- Support for L1 sharded tensors\n\n### Examples and documentat"
   },
   "https://github.com/palisurf/tt-ldpc-qb2-sim": {
     "stars": 2,
     "updatedAt": "2026-11-01T20:36:32Z",
-    "preview_image": "https://raw.githubusercontent.com/palisurf/tt-ldpc-qb2-sim/main/docs/figures/tensix_ldpc_dataflow_block_diagram.png"
+    "preview_image": "https://raw.githubusercontent.com/palisurf/tt-ldpc-qb2-sim/main/docs/figures/ldpc_lab_live_jpl2005.png"
   },
   "https://github.com/tenstorrent/tt-llk": {
     "stars": 56,
-    "updatedAt": "2026-11-20T23:15:15Z",
-    "starsReported": 13
+    "updatedAt": "2026-12-09T20:41:25Z",
+    "starsReported": 17
   },
   "https://github.com/tenstorrent/tt-metal": {
     "stars": 1747,
-    "updatedAt": "2026-12-02T04:18:17Z",
-    "starsReported": 155,
+    "updatedAt": "2026-12-12T01:19:07Z",
+    "starsReported": 176,
     "preview_image": "https://raw.githubusercontent.com/tenstorrent/tt-metal/main/docs/source/common/images/tt_refresh_metalium_w_icon.png",
     "releases": [
       {
-        "tagName": "v0.84.0-dev20261202",
-        "name": "v0.84.0-dev20261202",
-        "publishedAt": "2026-12-02T07:26:34Z",
-        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0-dev20261202",
+        "tagName": "v0.85.0-dev20261212",
+        "name": "v0.85.0-dev20261212",
+        "publishedAt": "2026-12-12T01:56:24Z",
+        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.85.0-dev20261212",
         "prerelease": true,
         "assets": [
           {
-            "name": "tt-metalium-validation_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-validation_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 6697232
+            "name": "tt-metalium-dev_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-dev_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 1197492
           },
           {
-            "name": "tt-nn-dev_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn-dev_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 366838
+            "name": "tt-metalium-dev_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-dev_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 1196678
           },
           {
-            "name": "tt-ml-validation_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-ml-validation_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 5243824
+            "name": "tt-metalium-examples_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-examples_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 85738
           },
           {
-            "name": "tt-metalium-examples_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-examples_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 85990
+            "name": "tt-metalium-examples_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-examples_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 85734
           },
           {
-            "name": "tt-metalium-jit_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-jit_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 147186732
+            "name": "tt-metalium-jit_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-jit_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 147136292
           },
           {
-            "name": "tt-nn_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 39417572
+            "name": "tt-metalium-jit_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-jit_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 147136184
           },
           {
-            "name": "tt-nn-validation_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn-validation_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 4642566
+            "name": "tt-metalium-validation_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-validation_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 6724378
           },
           {
-            "name": "tt-metalium-validation_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-validation_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 6632354
+            "name": "tt-metalium-validation_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium-validation_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 6790392
           },
           {
-            "name": "tt-metalium-dev_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-dev_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 1275038
+            "name": "tt-metalium.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium.tar.gz",
+            "size": 250841448
           },
           {
-            "name": "tt-nn-examples_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn-examples_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
+            "name": "tt-metalium_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 32187486
+          },
+          {
+            "name": "tt-metalium_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-metalium_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 32160954
+          },
+          {
+            "name": "tt-ml-validation_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-ml-validation_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 5491910
+          },
+          {
+            "name": "tt-ml-validation_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-ml-validation_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 5458312
+          },
+          {
+            "name": "tt-nn-dev_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn-dev_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 385774
+          },
+          {
+            "name": "tt-nn-dev_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn-dev_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 385504
+          },
+          {
+            "name": "tt-nn-examples_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn-examples_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
             "size": 1412
           },
           {
-            "name": "tt-metalium.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium.tar.gz",
-            "size": 245126245
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 39831602
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-examples_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 85986
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-dev_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 1274286
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn-dev_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 366764
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium-jit_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 147186830
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 30864826
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn-validation_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 4707430
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-ml-validation_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 5282518
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-nn-examples_0.84.0.dev20261202.ubuntu24.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261202/tt-metalium_0.84.0.dev20261202.ubuntu22.04_amd64.deb",
-            "size": 30807650
-          }
-        ]
-      },
-      {
-        "tagName": "v0.84.0-dev20261201",
-        "name": "v0.84.0-dev20261201",
-        "publishedAt": "2026-12-01T03:06:52Z",
-        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0-dev20261201",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "tt-metalium.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium.tar.gz",
-            "size": 244517327
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-dev_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 1274304
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 30957810
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-dev_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 1273560
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-ml-validation_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 5139290
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-jit_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 147182778
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn-examples_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-ml-validation_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 5174870
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-jit_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 147185586
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 39557366
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-examples_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 85986
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn-examples_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 31011964
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn-dev_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 366070
-          },
-          {
-            "name": "tt-metalium-validation_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-validation_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 6691618
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 39143688
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn-validation_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 4624654
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn-dev_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 365932
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-examples_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 85978
-          },
-          {
-            "name": "tt-metalium-validation_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-metalium-validation_0.84.0.dev20261201.ubuntu22.04_amd64.deb",
-            "size": 6629364
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261201/tt-nn-validation_0.84.0.dev20261201.ubuntu24.04_amd64.deb",
-            "size": 4698440
-          }
-        ]
-      },
-      {
-        "tagName": "v0.84.0-dev20261130",
-        "name": "v0.84.0-dev20261130",
-        "publishedAt": "2026-11-30T01:45:06Z",
-        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0-dev20261130",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-examples_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 85988
-          },
-          {
-            "name": "tt-metalium.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium.tar.gz",
-            "size": 244040332
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-jit_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 147181674
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn-examples_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn-dev_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 364564
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 30926438
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 30907412
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 39437238
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-jit_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 147182076
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-dev_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 1273496
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn-validation_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 4693810
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn-dev_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 364554
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn-examples_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 39004316
-          },
-          {
-            "name": "tt-metalium-validation_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-validation_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 6685666
-          },
-          {
-            "name": "tt-metalium-validation_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-validation_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 6618692
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-nn-validation_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 4620156
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-dev_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 1274150
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-ml-validation_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 5127850
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-ml-validation_0.84.0.dev20261130.ubuntu24.04_amd64.deb",
-            "size": 5087336
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261130/tt-metalium-examples_0.84.0.dev20261130.ubuntu22.04_amd64.deb",
-            "size": 85978
-          }
-        ]
-      },
-      {
-        "tagName": "v0.84.0-dev20261129",
-        "name": "v0.84.0-dev20261129",
-        "publishedAt": "2026-11-29T01:46:30Z",
-        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0-dev20261129",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "tt-metalium.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium.tar.gz",
-            "size": 244034064
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-ml-validation_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 5086960
-          },
-          {
-            "name": "tt-metalium-validation_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-validation_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 6685786
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-dev_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 1274020
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-jit_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 147183050
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-examples_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 86010
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn-dev_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 364622
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-ml-validation_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 5127790
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-dev_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 1273154
-          },
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-jit_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 147183274
-          },
-          {
-            "name": "tt-metalium-validation_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-validation_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 6618764
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 39018512
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 30927556
-          },
-          {
-            "name": "tt-nn_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 39433832
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium-examples_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 85990
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn-examples_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn-validation_0.84.0.dev20261129.ubuntu22.04_amd64.deb",
-            "size": 4620154
-          },
-          {
-            "name": "tt-metalium_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-metalium_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 30916112
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn-examples_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 1414
-          },
-          {
-            "name": "tt-nn-validation_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn-validation_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 4693812
-          },
-          {
-            "name": "tt-nn-dev_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261129/tt-nn-dev_0.84.0.dev20261129.ubuntu24.04_amd64.deb",
-            "size": 364754
-          }
-        ]
-      },
-      {
-        "tagName": "v0.84.0-dev20261128",
-        "name": "v0.84.0-dev20261128",
-        "publishedAt": "2026-11-28T01:48:08Z",
-        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0-dev20261128",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "tt-metalium-jit_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-jit_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 147181984
-          },
-          {
-            "name": "tt-metalium-dev_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-dev_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 1273984
-          },
-          {
-            "name": "tt-ml-validation_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-ml-validation_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 5087098
-          },
-          {
-            "name": "tt-metalium-examples_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-examples_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 86012
-          },
-          {
-            "name": "tt-nn-examples_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn-examples_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
+            "name": "tt-nn-examples_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn-examples_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
             "size": 1412
           },
           {
-            "name": "tt-metalium-jit_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-jit_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 147182080
+            "name": "tt-nn-validation_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn-validation_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 4743564
           },
           {
-            "name": "tt-metalium-validation_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-validation_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 6618796
+            "name": "tt-nn-validation_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn-validation_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 4820032
           },
           {
-            "name": "tt-nn-dev_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn-dev_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 364528
+            "name": "tt-nn_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn_0.85.0.dev20261212.ubuntu22.04_amd64.deb",
+            "size": 41127790
           },
           {
-            "name": "tt-nn_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 38967558
+            "name": "tt-nn_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261212/tt-nn_0.85.0.dev20261212.ubuntu24.04_amd64.deb",
+            "size": 40714764
+          }
+        ]
+      },
+      {
+        "tagName": "v0.85.0-dev20261211",
+        "name": "v0.85.0-dev20261211",
+        "publishedAt": "2026-12-11T04:10:25Z",
+        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.85.0-dev20261211",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "tt-metalium-dev_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-dev_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 1196214
           },
           {
-            "name": "tt-metalium-validation_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-validation_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 6685766
+            "name": "tt-metalium-dev_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-dev_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 1195392
+          },
+          {
+            "name": "tt-metalium-examples_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-examples_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 85952
+          },
+          {
+            "name": "tt-metalium-examples_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-examples_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 85960
+          },
+          {
+            "name": "tt-metalium-jit_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-jit_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 147136004
+          },
+          {
+            "name": "tt-metalium-jit_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-jit_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 147140844
+          },
+          {
+            "name": "tt-metalium-validation_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-validation_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 6718746
+          },
+          {
+            "name": "tt-metalium-validation_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium-validation_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 6780240
           },
           {
             "name": "tt-metalium.tar.gz",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium.tar.gz",
-            "size": 243733973
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium.tar.gz",
+            "size": 247658265
           },
           {
-            "name": "tt-nn_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 39448728
+            "name": "tt-metalium_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 32125440
           },
           {
-            "name": "tt-metalium_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 30911882
+            "name": "tt-metalium_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-metalium_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 32076274
           },
           {
-            "name": "tt-metalium-examples_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-examples_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 85998
+            "name": "tt-ml-validation_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-ml-validation_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 5490588
           },
           {
-            "name": "tt-metalium_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 30932434
+            "name": "tt-ml-validation_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-ml-validation_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 5456586
           },
           {
-            "name": "tt-metalium-dev_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-metalium-dev_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 1273200
+            "name": "tt-nn-dev_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn-dev_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 381060
           },
           {
-            "name": "tt-nn-examples_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn-examples_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 1420
+            "name": "tt-nn-dev_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn-dev_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 381118
           },
           {
-            "name": "tt-nn-validation_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn-validation_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 4620154
+            "name": "tt-nn-examples_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn-examples_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 1414
           },
           {
-            "name": "tt-ml-validation_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-ml-validation_0.84.0.dev20261128.ubuntu22.04_amd64.deb",
-            "size": 5127992
+            "name": "tt-nn-examples_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn-examples_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 1414
           },
           {
-            "name": "tt-nn-dev_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn-dev_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 364496
+            "name": "tt-nn-validation_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn-validation_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 4723076
           },
           {
-            "name": "tt-nn-validation_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0-dev20261128/tt-nn-validation_0.84.0.dev20261128.ubuntu24.04_amd64.deb",
-            "size": 4693812
+            "name": "tt-nn-validation_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn-validation_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 4799666
+          },
+          {
+            "name": "tt-nn_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn_0.85.0.dev20261211.ubuntu22.04_amd64.deb",
+            "size": 40880680
+          },
+          {
+            "name": "tt-nn_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261211/tt-nn_0.85.0.dev20261211.ubuntu24.04_amd64.deb",
+            "size": 40471016
+          }
+        ]
+      },
+      {
+        "tagName": "v0.85.0-dev20261210",
+        "name": "v0.85.0-dev20261210",
+        "publishedAt": "2026-12-10T13:09:48Z",
+        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.85.0-dev20261210",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "tt-metalium-dev_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-dev_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 1293130
+          },
+          {
+            "name": "tt-metalium-dev_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-dev_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 1292342
+          },
+          {
+            "name": "tt-metalium-examples_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-examples_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 86032
+          },
+          {
+            "name": "tt-metalium-examples_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-examples_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 86004
+          },
+          {
+            "name": "tt-metalium-jit_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-jit_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 147134468
+          },
+          {
+            "name": "tt-metalium-jit_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-jit_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 147136380
+          },
+          {
+            "name": "tt-metalium-validation_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-validation_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 6705738
+          },
+          {
+            "name": "tt-metalium-validation_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium-validation_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 6764004
+          },
+          {
+            "name": "tt-metalium.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium.tar.gz",
+            "size": 247023385
+          },
+          {
+            "name": "tt-metalium_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 31924832
+          },
+          {
+            "name": "tt-metalium_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-metalium_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 31946650
+          },
+          {
+            "name": "tt-ml-validation_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-ml-validation_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 5395336
+          },
+          {
+            "name": "tt-ml-validation_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-ml-validation_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 5353836
+          },
+          {
+            "name": "tt-nn-dev_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn-dev_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 381298
+          },
+          {
+            "name": "tt-nn-dev_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn-dev_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 381318
+          },
+          {
+            "name": "tt-nn-examples_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn-examples_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 1414
+          },
+          {
+            "name": "tt-nn-examples_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn-examples_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 1416
+          },
+          {
+            "name": "tt-nn-validation_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn-validation_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 4669070
+          },
+          {
+            "name": "tt-nn-validation_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn-validation_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 4740956
+          },
+          {
+            "name": "tt-nn_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn_0.85.0.dev20261210.ubuntu22.04_amd64.deb",
+            "size": 40628496
+          },
+          {
+            "name": "tt-nn_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261210/tt-nn_0.85.0.dev20261210.ubuntu24.04_amd64.deb",
+            "size": 40225476
+          }
+        ]
+      },
+      {
+        "tagName": "v0.84.0",
+        "name": "v0.84.0",
+        "publishedAt": "2026-12-09T05:56:56Z",
+        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.84.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "tt-metalium-dev_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-dev_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 1275040
+          },
+          {
+            "name": "tt-metalium-dev_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-dev_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 1274314
+          },
+          {
+            "name": "tt-metalium-examples_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-examples_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 85972
+          },
+          {
+            "name": "tt-metalium-examples_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-examples_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 85968
+          },
+          {
+            "name": "tt-metalium-jit_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-jit_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 147186506
+          },
+          {
+            "name": "tt-metalium-jit_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-jit_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 147187154
+          },
+          {
+            "name": "tt-metalium-validation_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-validation_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 6632394
+          },
+          {
+            "name": "tt-metalium-validation_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium-validation_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 6697322
+          },
+          {
+            "name": "tt-metalium.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium.tar.gz",
+            "size": 245124688
+          },
+          {
+            "name": "tt-metalium_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 30834586
+          },
+          {
+            "name": "tt-metalium_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-metalium_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 30824672
+          },
+          {
+            "name": "tt-ml-validation_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-ml-validation_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 5282386
+          },
+          {
+            "name": "tt-ml-validation_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-ml-validation_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 5243910
+          },
+          {
+            "name": "tt-nn-dev_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn-dev_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 366866
+          },
+          {
+            "name": "tt-nn-dev_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn-dev_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 366988
+          },
+          {
+            "name": "tt-nn-examples_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn-examples_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 1406
+          },
+          {
+            "name": "tt-nn-examples_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn-examples_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 1406
+          },
+          {
+            "name": "tt-nn-validation_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn-validation_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 4642554
+          },
+          {
+            "name": "tt-nn-validation_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn-validation_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 4707420
+          },
+          {
+            "name": "tt-nn_0.84.0.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn_0.84.0.ubuntu22.04_amd64.deb",
+            "size": 39824428
+          },
+          {
+            "name": "tt-nn_0.84.0.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.84.0/tt-nn_0.84.0.ubuntu24.04_amd64.deb",
+            "size": 39422906
+          }
+        ]
+      },
+      {
+        "tagName": "v0.85.0-dev20261208",
+        "name": "v0.85.0-dev20261208",
+        "publishedAt": "2026-12-08T11:07:42Z",
+        "url": "https://github.com/tenstorrent/tt-metal/releases/tag/v0.85.0-dev20261208",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "tt-metalium-dev_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-dev_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 1286052
+          },
+          {
+            "name": "tt-metalium-dev_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-dev_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 1285288
+          },
+          {
+            "name": "tt-metalium-examples_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-examples_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 86014
+          },
+          {
+            "name": "tt-metalium-examples_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-examples_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 86024
+          },
+          {
+            "name": "tt-metalium-jit_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-jit_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 147131036
+          },
+          {
+            "name": "tt-metalium-jit_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-jit_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 147137762
+          },
+          {
+            "name": "tt-metalium-validation_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-validation_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 6699496
+          },
+          {
+            "name": "tt-metalium-validation_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium-validation_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 6759524
+          },
+          {
+            "name": "tt-metalium.tar.gz",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium.tar.gz",
+            "size": 246261828
+          },
+          {
+            "name": "tt-metalium_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 31871154
+          },
+          {
+            "name": "tt-metalium_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-metalium_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 31742530
+          },
+          {
+            "name": "tt-ml-validation_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-ml-validation_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 5357834
+          },
+          {
+            "name": "tt-ml-validation_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-ml-validation_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 5323268
+          },
+          {
+            "name": "tt-nn-dev_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn-dev_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 379268
+          },
+          {
+            "name": "tt-nn-dev_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn-dev_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 379356
+          },
+          {
+            "name": "tt-nn-examples_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn-examples_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 1414
+          },
+          {
+            "name": "tt-nn-examples_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn-examples_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 1414
+          },
+          {
+            "name": "tt-nn-validation_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn-validation_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 4650070
+          },
+          {
+            "name": "tt-nn-validation_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn-validation_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 4723850
+          },
+          {
+            "name": "tt-nn_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn_0.85.0.dev20261208.ubuntu22.04_amd64.deb",
+            "size": 40516538
+          },
+          {
+            "name": "tt-nn_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "url": "https://github.com/tenstorrent/tt-metal/releases/download/v0.85.0-dev20261208/tt-nn_0.85.0.dev20261208.ubuntu24.04_amd64.deb",
+            "size": 40107940
           }
         ]
       }
@@ -5666,8 +5791,8 @@
   },
   "https://github.com/tenstorrent/tt-polaris": {
     "stars": 48,
-    "updatedAt": "2026-11-20T12:47:26Z",
-    "starsReported": 4,
+    "updatedAt": "2026-12-09T20:41:55Z",
+    "starsReported": 7,
     "releases": [
       {
         "tagName": "pre_perfmodel_merge",
@@ -5692,8 +5817,8 @@
     ]
   },
   "https://github.com/moritztng/tt-fluid": {
-    "stars": 1,
-    "updatedAt": "2026-11-30T00:34:34Z",
+    "stars": 2,
+    "updatedAt": "2026-12-05T20:04:37Z",
     "preview_image": "https://raw.githubusercontent.com/moritztng/tt-fluid/main/docs/figures/headline.svg",
     "releases": [
       {
@@ -5708,8 +5833,8 @@
   },
   "https://github.com/tenstorrent/tt-isa-documentation": {
     "stars": 136,
-    "updatedAt": "2026-11-30T05:46:38Z",
-    "starsReported": 19
+    "updatedAt": "2026-12-11T19:13:38Z",
+    "starsReported": 23
   },
   "https://github.com/olofj/bhx": {
     "stars": 6,
@@ -5722,8 +5847,8 @@
   },
   "https://github.com/tenstorrent/riescue": {
     "stars": 72,
-    "updatedAt": "2026-11-11T02:38:16Z",
-    "starsReported": 3,
+    "updatedAt": "2026-12-09T20:41:42Z",
+    "starsReported": 5,
     "releases": [
       {
         "tagName": "v1.7.0",
@@ -5764,8 +5889,8 @@
   },
   "https://github.com/tenstorrent/riscv_arch_tests": {
     "stars": 126,
-    "updatedAt": "2026-11-09T00:02:09Z",
-    "starsReported": 4,
+    "updatedAt": "2026-12-08T11:30:57Z",
+    "starsReported": 6,
     "releases": [
       {
         "tagName": "v0.2.0+aligned-access",
@@ -5813,8 +5938,8 @@
   },
   "https://github.com/tenstorrent/riscv-ocelot": {
     "stars": 265,
-    "updatedAt": "2026-11-11T01:51:14Z",
-    "starsReported": 4,
+    "updatedAt": "2026-12-06T01:12:56Z",
+    "starsReported": 5,
     "forkReported": false,
     "isFork": true,
     "forkParent": "riscv-boom/riscv-boom",
@@ -5931,12 +6056,12 @@
   },
   "https://github.com/tenstorrent/tt-rpm": {
     "stars": 10,
-    "updatedAt": "2026-11-29T20:12:42Z",
+    "updatedAt": "2026-12-05T03:25:34Z",
     "starsReported": 5
   },
   "https://github.com/tenstorrent/ttsim-qemu": {
     "stars": 0,
-    "updatedAt": "2026-11-24T02:49:41Z",
+    "updatedAt": "2026-12-12T01:19:22Z",
     "starsReported": 0,
     "forkReported": false,
     "isFork": true,
@@ -5945,9 +6070,23 @@
   },
   "https://github.com/tenstorrent/ttsim": {
     "stars": 171,
-    "updatedAt": "2026-11-30T20:06:00Z",
-    "starsReported": 38,
+    "updatedAt": "2026-12-12T01:19:31Z",
+    "starsReported": 46,
     "releases": [
+      {
+        "tagName": "v1.18.0",
+        "name": "v1.18.0",
+        "publishedAt": "2026-12-11T23:42:23Z",
+        "url": "https://github.com/tenstorrent/ttsim/releases/tag/v1.18.0",
+        "prerelease": false
+      },
+      {
+        "tagName": "v1.17.1",
+        "name": "v1.17.1",
+        "publishedAt": "2026-12-03T02:14:55Z",
+        "url": "https://github.com/tenstorrent/ttsim/releases/tag/v1.17.1",
+        "prerelease": false
+      },
       {
         "tagName": "v1.17.0",
         "name": "v1.17.0",
@@ -5968,26 +6107,12 @@
         "publishedAt": "2026-11-02T17:58:18Z",
         "url": "https://github.com/tenstorrent/ttsim/releases/tag/v1.15.1",
         "prerelease": false
-      },
-      {
-        "tagName": "v1.15.0",
-        "name": "v1.15.0",
-        "publishedAt": "2026-10-25T12:09:27Z",
-        "url": "https://github.com/tenstorrent/ttsim/releases/tag/v1.15.0",
-        "prerelease": false
-      },
-      {
-        "tagName": "v1.14.0",
-        "name": "v1.14.0",
-        "publishedAt": "2026-10-24T01:59:57Z",
-        "url": "https://github.com/tenstorrent/ttsim/releases/tag/v1.14.0",
-        "prerelease": false
       }
     ]
   },
   "https://github.com/tenstorrent/whisper": {
     "stars": 99,
-    "updatedAt": "2026-11-29T20:09:42Z",
+    "updatedAt": "2026-12-12T01:19:45Z",
     "starsReported": 3,
     "forkReported": false,
     "isFork": true,
