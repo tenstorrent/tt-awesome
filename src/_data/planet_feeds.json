@@ -1,5 +1,19 @@
 [
   {
+    "type": "paper",
+    "source": "arxiv",
+    "approved": true,
+    "title": "Accelerating Tiled Programs with Lazy Hardware (De)compression",
+    "url": "https://arxiv.org/abs/2612.18027v1",
+    "description": "The performance of the now pervasive tiled programs hinges on utilising off-chip bandwidth and reusing fetched data, which depends on keeping data resident in a core's local memory and sharing it over the network-on-chip (NoC). The memory bandwidth wall and the stagnation of interconnect and SRAM scaling create complementary bottlenecks of data movement and residency. Lossless compression has long addressed both, but has historically been integrated at the memory controller or last-level cache for conventional cores. Tiled programs expose structured operand layouts, access orders and throughput requirements, and need no fine-grained random access. We use this to revisit where decompression occurs, and present Decompresso, a consumer-centric compressed storage idiom. Decompresso restores…",
+    "date": "2026-12-11",
+    "dateISO": "2026-12-11T06:16:18Z",
+    "label": "arXiv:2612.18027",
+    "projectName": "arXiv",
+    "projectId": null,
+    "affiliation": "community"
+  },
+  {
     "type": "release",
     "source": "github",
     "approved": true,
@@ -2581,6 +2595,20 @@
     "title": "Annotation-Driven Migration of CUDA Programs to Tenstorrent Blackhole",
     "url": "https://arxiv.org/abs/2610.02658v1",
     "description": "Tenstorrent Blackhole combines distributed local memories, explicit inter-core communication, and Tensix cores decoupling data movement from computation. CUDA offers a substantial HPC software base but leaves physical data placement and scheduling largely implicit. Migrating CUDA HPC kernels to Blackhole requires spatial mapping across cores and per-core coordination of compute and data-movement kernels. Ayumi Ohno and Shinya Takamaeda-Yamazaki present an MLIR-based compiler deriving data placement, inter-core communication, and tile computation from a statically shaped affine CUDA subset.",
+    "date": "2026-10-02",
+    "dateISO": "2026-10-02T01:27:48Z",
+    "label": "arXiv:2610.02658",
+    "projectName": "arXiv",
+    "projectId": null,
+    "affiliation": "community"
+  },
+  {
+    "type": "paper",
+    "source": "arxiv",
+    "approved": true,
+    "title": "Annotation-Driven Migration of CUDA Programs to Tenstorrent Blackhole",
+    "url": "https://arxiv.org/abs/2610.02658v2",
+    "description": "Tenstorrent Blackhole combines distributed local memories, explicit inter-core communication, and Tensix cores decoupling data movement from computation. CUDA offers a substantial HPC software base but leaves physical data placement and scheduling largely implicit. Migrating CUDA HPC kernels to Blackhole requires spatial mapping across cores and per-core coordination of compute and data-movement kernels. We present an MLIR-based compiler deriving data placement, inter-core communication, and tile computation from a statically shaped affine CUDA subset. Declarative annotations express choices not fixed by the source, including compute/DM operation placement and streaming granularity. We evaluate it on Gaussian elimination, five-point stencil, and symmetric rank-k update. Relative to our…",
     "date": "2026-10-02",
     "dateISO": "2026-10-02T01:27:48Z",
     "label": "arXiv:2610.02658",
